@@ -24,13 +24,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
       - name: Install Zola
         run: |
-          curl -sL https://github.com/getzola/zola/releases/download/v0.19.2/zola-v0.19.2-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.0/zola-v0.22.0-x86_64-unknown-linux-gnu.tar.gz | tar xz
           sudo mv zola /usr/local/bin/
 
-      - name: Build Zola Site
+      - name: Build static site
         run: zola build
+
+      - name: Verify built site
+        run: python3 scripts/check-site.py
+
+      - name: Run portfolio tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
 
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v5

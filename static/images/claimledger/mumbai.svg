@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="240" viewBox="0 0 500 240" role="img" aria-labelledby="title desc">
+  <title id="title">Mumbai, looking back at the Colaba waterfront</title>
+  <desc id="desc">A passenger ferry crosses the harbour in front of the red domes of the Taj Mahal Palace and the pointed arch of the Gateway of India.</desc>
+  <defs>
+    <pattern id="rules" width="500" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 19.5H500" stroke="#192e76" stroke-opacity=".1"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="7" patternUnits="userSpaceOnUse">
+      <path d="M-1 4L3-1M0 8L7-1M4 9L8 4" fill="none" stroke="#192e76" stroke-width=".9" stroke-opacity=".48"/>
+    </pattern>
+    <path id="cloud" d="M-56 0L-27-2Q-23-9-15-7C-10-19 9-18 14-9Q23-11 30-3L58 0Z"/>
+    <path id="gull" d="M-13-5Q-6-7 0-1Q6-10 15-8Q7-6 1 2Q0 3-2 1Q-6-4-13-5Z"/>
+    <g id="palm" stroke="#192e76" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1">
+      <path d="M-6 1Q-15-41-1-87L3-87Q-7-41 6 1Z" fill="#ffca86"/>
+      <path d="M-5-3Q-13-41-1-83M-8-12L0-13M-10-25L-2-26M-10-37L-4-38M-8-50L-4-51M-7-63L-2-64" fill="none" stroke-width="1.6"/>
+      <g transform="translate(1 -87)">
+        <path d="M0 0Q-10-20 3-35L6-24L4-21L7-21Q11-9 0 0ZM1-1Q15-30 40-16L29-14L26-16L24-12L16-10L14-13L12-8ZM-2 0Q-29-18-48 12L-38 10L-36 6L-35 9L-24 6L-20 1L-19 5L-6 4Z" fill="#a7edcf"/>
+        <path d="M-1 0Q-11-33-40-17L-29-14L-26-17L-25-12L-16-10L-11-12L-12-8ZM1 1Q30-13 47 16L35 12L33 7L31 11L21 7L19 3L17 6L6 4ZM-1 2Q-33 2-34 34L-25 24L-25 19L-22 22L-16 15L-15 10L-12 13ZM2 2Q30 5 26 33L18 25L19 20L15 21L11 16L12 12L9 13Z" fill="#48ae91"/>
+        <path d="M-32-17Q-18-20-5-5M8-6Q18-17 32-16M-39 6Q-31-1-18-2M11 1Q27 0 38 9M-23 18L-15 9M10 7L18 15" stroke-width="1.5" fill="none"/>
+        <circle cx="-2" cy="4" r="3" fill="#192e76"/><circle cx="4" cy="2" r="2.8" fill="#192e76"/>
+      </g>
+    </g>
+    <g id="dome" stroke="#192e76" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-21 0C-24-14-15-22-7-28Q-2-31 0-35Q3-31 11-26Q25-17 21 0Z" fill="#df3826"/>
+      <path d="M-19-2Q-22-18-1-32Q-11-18-8-2Z" stroke="none" fill="#ff946d"/>
+      <path d="M4-30Q22-18 21 0H10Q15-17 4-30Z" fill="url(#hatch)" stroke="none"/>
+      <path d="M0-33Q-14-18-10-1M0-33Q14-20 10 0M0-34V-44M-4-35H4M-23 0H23" fill="none" stroke-width="1.5"/>
+      <path d="M-17-10Q-16-18-8-24M-6-8Q-7-15-3-23" stroke="#fff1b8" stroke-width="1.7" fill="none"/>
+      <circle cy="-40" r="1.3" fill="#192e76"/>
+    </g>
+    <path id="window" d="M0 0V-7Q0-9 3-11Q6-9 6-7V0Z" fill="#192e76" stroke="none"/>
+    <g id="triple">
+      <use href="#window"/><use href="#window" x="9"/><use href="#window" x="18"/>
+    </g>
+    <g id="arcade">
+      <use href="#triple"/><use href="#triple" x="27"/>
+    </g>
+    <g id="hotel-wing" stroke-width="1.8">
+      <path d="M37 0V-70H41V-85H64V-70H68V0Z" fill="#ffe4cc"/>
+      <use href="#dome" transform="translate(52.5 -85) scale(.56)"/>
+      <use href="#triple" transform="translate(44 -73) scale(.71 .8)"/>
+      <use href="#triple" transform="translate(42 -51) scale(.88)"/>
+      <use href="#triple" transform="translate(42 -34) scale(.88)"/>
+      <use href="#triple" transform="translate(42 -16) scale(.88)"/>
+      <path d="M37-69H68M37-65H68M37-49H68M37-45H68M37-31H68M37-27H68M37-13H68"/>
+      <path d="M63-65H67V-8H63Z" fill="url(#hatch)" stroke="none"/>
+    </g>
+    <g id="kiosk" stroke-width="1.9">
+      <path d="M-10 0V-8L-13-12H-10V-21Q-12-28 0-34Q12-28 10-21V-12H13L10-8V0Z" fill="#fff1b8"/>
+      <path d="M-10-21Q-11-28 0-34Q10-28 10-21Z" fill="#ffca86"/>
+      <path d="M0-34Q11-27 10-21H-2Z" fill="url(#hatch)" stroke="none"/>
+      <path d="M0-33V-40M-13-12H13M-10-9H10M-10-21H10M6-8V-1" stroke-width="1.5"/>
+      <use href="#triple" transform="translate(-7 -13) scale(.59 .56)"/>
+      <circle cy="-37" r="1.2" fill="#192e76"/>
+    </g>
+    <g id="side-arch" stroke-width="1.9">
+      <use href="#kiosk" transform="translate(70 -62) scale(.76)"/>
+      <path d="M37 0V-62H81V0Z" fill="#ffdaac"/>
+      <path d="M46 0V-27Q46-41 60-48Q74-41 74-27V0Z" fill="#f59b75"/>
+      <path d="M50 0V-27Q50-37 60-42Q70-37 70-27V0Z" fill="#192e76"/>
+      <path d="M55 0V-25Q55-33 62-36Q69-32 69-23V0Z" fill="#6980b9" stroke="none"/>
+      <path d="M55 0V-25Q55-33 62-36Q69-32 69-23V0Z" fill="url(#hatch)" stroke="none"/>
+      <path d="M37-64H84L80-59H37ZM36-34H48V-29H36ZM72-34H81V-29H72Z" fill="#fff1b8"/>
+      <path d="M40-55H80M38-51H79M77-25V-9M41-7H81M40-3H82" stroke-width="1.5"/>
+      <path d="M45-57H77" stroke-dasharray="2 4" stroke-width="2.8"/>
+    </g>
+    <g id="tower" stroke-width="1.6">
+      <use href="#kiosk" transform="translate(32 -90)"/>
+      <path d="M18-71V-65M24-71V-59M30-71V-60M30-53V-46M37-71V-40M30-26V-10M34-26V-10M38-26V-10"/>
+      <circle cx="32" cy="-56" r="2.6" fill="#fffdf3"/>
+      <path d="M24-36H44V-31H24ZM23-8H45V-3H47V0H22Z" fill="#fff1b8"/>
+      <path d="M25-29H42M23-4H43"/>
+    </g>
+    <g id="launch" stroke="#192e76" stroke-width="2" stroke-linejoin="round">
+      <path d="M0-13V-26M-34-7H-18L-11-16H14L21-7H35L25 1H-24Z" fill="#fffdf3"/>
+      <path d="M-7-12H1M6-12H12" stroke-width="2.6"/>
+      <path d="M-29-4H31" stroke="#df3826" stroke-width="2.4"/>
+    </g>
+    <g id="passenger" stroke="#192e76" stroke-width="1.35">
+      <path d="M-6 0V-7Q-4-11 0-10Q6-10 7-7L8 0Z"/>
+      <circle cy="-13" r="4" fill="#ffbc88"/>
+      <path d="M-4-12Q-5-18 0-18Q5-18 4-13L1-14L-1-12V-9L-4-8Z" fill="#192e76"/>
+    </g>
+    <g id="valance" stroke-width="1.7">
+      <path d="M0 0H15Q7.5 11 0 0Z" fill="#df3826"/>
+      <path d="M15 0H30Q22.5 11 15 0Z" fill="#fffdf3"/>
+    </g>
+    <g id="fender" stroke="#07142a" stroke-width="2">
+      <path d="M-7-15L-4-4M5-15V0"/>
+      <circle r="11.5" fill="#192e76"/><circle r="5.4" fill="#fffdf3"/>
+      <path d="M-8-1Q-7-7-1-8" stroke="#79d9ff" stroke-width="1.6"/>
+    </g>
+  </defs>
+
+  <rect width="500" height="240" fill="#fffdf3"/>
+  <rect width="500" height="240" fill="url(#rules)"/>
+  <circle cx="164" cy="54" r="33" fill="#fb7d73"/>
+  <path d="M131 54Q159 64 197 49A33 33 0 0 1 131 54Z" fill="#df3826"/>
+  <g fill="none" stroke-linecap="round">
+    <circle cx="164" cy="54" r="35" stroke="#df3826" stroke-width="1.1"/>
+    <path d="M141 37Q153 24 168 26M121 47H157M135 69H153M177 61H204" stroke="#fffdf3" stroke-width="2.3"/>
+  </g>
+  <g fill="#d6e8fc" stroke="#6980b9" stroke-width="1.1" stroke-linejoin="round">
+    <use href="#cloud" transform="translate(114 48) scale(.68)"/>
+    <use href="#cloud" transform="translate(213 67) scale(.7)"/>
+    <use href="#cloud" transform="translate(391 61) scale(1.13)"/>
+  </g>
+  <g fill="#192e76">
+    <use href="#gull" transform="translate(199 18) rotate(-5) scale(.89)"/>
+    <use href="#gull" transform="translate(216 32) rotate(13) scale(.54)"/>
+    <use href="#gull" transform="translate(340 34) rotate(17) scale(.58)"/>
+    <use href="#gull" transform="translate(364 20) rotate(-9) scale(.82)"/>
+  </g>
+  <path d="M0 111H109V104H134V89H149V114H164V96H188V88H224V137H318V91H348V101H372V85H387V101H407V73H430V97H447V83H471V102H500V143H0Z" fill="#d4e5ff"/>
+  <path d="M136 109V94M142 96V106M376 90V101M381 90V101M413 79V103M420 79V103M453 90V108" fill="none" stroke="#9fb6f3" stroke-width="2.5"/>
+
+  <!-- The Taj Mahal Palace, its central dome and two smaller pavilions. -->
+  <g transform="translate(69 140) scale(.94)" fill="none" stroke="#192e76" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+    <path d="M-80 0V-69H-43L-32-82H31L42-72H74V0Z" fill="#fbad92"/>
+    <path d="M-76-67H72M-76-47H72M-76-29H72" stroke="#fff1b8" stroke-width="5"/>
+    <path d="M-76-70H72M-76-50H72M-76-32H72"/>
+    <use href="#hotel-wing"/><use href="#hotel-wing" transform="scale(-1 1)"/>
+    <path d="M-30 0V-68L-25-73V-91H25V-73L30-68V0Z" fill="#fffdf3"/>
+    <use href="#dome" transform="translate(0 -91) scale(1.06)"/>
+    <use href="#arcade" transform="translate(-20 -76) scale(.78 .94)"/>
+    <use href="#arcade" transform="translate(-24 -49) scale(.94 1)"/>
+    <use href="#arcade" transform="translate(-24 -32) scale(.94 1)"/>
+    <use href="#arcade" transform="translate(-24 -11) scale(.94 1.2)"/>
+    <path d="M-32-69H32L28-63H-29ZM-31-47H31V-43H-31ZM-31-30H31V-26H-31Z" fill="#ff946d" stroke-width="1.7"/>
+    <path d="M-26-73H26M-27-62V-14M27-62V-14M-33-68V-85M33-68V-85" stroke-width="1.4"/>
+  </g>
+  <path d="M0 126Q8 111 28 121Q44 114 55 128Q68 121 82 129Q93 117 106 124Q118 110 141 122Q165 107 198 120V143H0ZM245 138Q260 126 278 134L309 140L319 127Q346 107 366 117Q376 110 391 114Q405 101 427 112Q441 95 464 105Q476 93 500 100V150H245Z" fill="#48ae91" stroke="#192e76" stroke-width="1.6"/>
+  <use href="#palm" transform="translate(152 142) rotate(2) scale(.52)"/>
+  <use href="#palm" transform="translate(34 142) rotate(4) scale(-.7 .7)"/>
+  <use href="#palm" transform="translate(-9 141) scale(.92)"/>
+  <use href="#palm" transform="translate(379 143) scale(.54)"/>
+  <use href="#palm" transform="translate(419 143) rotate(4) scale(-.73 .73)"/>
+  <use href="#palm" transform="translate(491 143) rotate(-3) scale(-1.07 1.07)"/>
+  <path d="M0 129Q16 119 29 132Q49 121 66 133Q79 128 99 137H181L177 143H0ZM347 131Q358 121 379 129Q397 111 418 125Q447 106 463 122Q483 112 500 125V143H347Z" fill="#267775" stroke="#192e76" stroke-width="1.6"/>
+
+  <!-- Gateway of India: four turrets, a stepped parapet and a pointed central arch. -->
+  <g transform="translate(268 136) scale(.95)" fill="none" stroke="#192e76" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#side-arch"/><use href="#side-arch" transform="scale(-1 1)"/>
+    <path d="M81-61L89-56V-2L81 0Z" fill="#f59b75"/>
+    <path d="M81-61L89-56V-2L81 0Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M-42 0V-86H42V0H26V-32Q26-56 0-68Q-26-56-26-32V0Z" fill="#ffdaac" stroke-width="2.4"/>
+    <path d="M-26 0V-32Q-26-56 0-68Q26-56 26-32V0H20V-30Q20-50 0-60Q-20-50-20-30V0Z" fill="#192e76"/>
+    <path d="M-20 0V-31Q-20-50 0-60Q20-50 20-31V0H17V-29Q18-44 3-53Q-13-44-13-29V0Z" fill="#f59b75" stroke-width="1.6"/>
+    <path d="M-30-34Q-30-60 0-73Q30-60 30-34" stroke-width="1.25"/>
+    <path d="M-37-85V-95H37V-85ZM-48-89H48L43-82H-43Z" fill="#fff1b8"/>
+    <path d="M-43-83H43V-79H-43Z" fill="#192e76" stroke="none"/>
+    <path d="M-41-76H41M-19-95V-99H-14V-95H-11V-99H-6V-95H-2V-99H3V-95H7V-99H12V-95H16V-99H21V-95" stroke-width="1.6"/>
+    <path d="M-10-86H10" stroke="#df3826" stroke-width="1.6"/>
+    <use href="#tower"/><use href="#tower" transform="scale(-1 1)"/>
+    <path d="M-84 0H89M-90 3H92" stroke-width="2.5"/>
+  </g>
+
+  <!-- Sea wall, reflections and two small launches in the distance. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 140H500V240H0Z" fill="#d6e8fc"/>
+    <path d="M0 148H500V165L425 161L391 171L454 179L438 184L500 190V201L282 187L208 192L76 178L0 185Z" fill="#8cd9f5"/>
+    <path d="M0 140H500V150H0Z" fill="#192e76"/>
+    <path d="M0 140H500M0 143H500" stroke="#fffdf3" stroke-width="1.7"/>
+    <path d="M0 139H500M0 151H500" stroke="#192e76" stroke-width="1.6"/>
+    <path d="M0 146H500" stroke="#9fb6f3" stroke-width="5" stroke-dasharray="1.6 13" stroke-linecap="butt"/>
+    <path d="M0 157H43M56 159H83M90 165H142M6 169H25M338 157H393M355 168H413M423 158H447M463 154H497M486 177H500M405 181H422M432 185H485M12 190H64M83 185H116M48 210H98M384 201H421M455 206H501M0 229H47M98 231H143M314 231H386M427 227H476" stroke="#fffdf3" stroke-width="3.2"/>
+    <path d="M4 182H60M32 184L80 183M68 166H95M86 174H129M349 162L381 161M405 175H474M425 178H455M471 170H500M409 195H457M389 193H401M478 217H499M398 228L437 227M436 234H469M5 222L43 221M62 234L119 232M197 237H248" stroke="#192e76" stroke-width="1.5"/>
+    <path d="M33 155H79M73 161H104M53 187H68M8 214H24M458 182H476M385 217L408 216" stroke="#df3826" stroke-width="1.7"/>
+    <use href="#launch" transform="translate(44 176) scale(.73)"/>
+    <use href="#launch" transform="translate(443 170) scale(-.64 .64)"/>
+  </g>
+
+  <!-- A passenger launch with a striped awning and tyre fenders. -->
+  <g transform="translate(97 180) scale(1.02)" fill="none" stroke="#192e76" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-13 29L190 28L267 24L230 36H264L207 42L225 44L44 46L62 43L5 41L25 39L-11 36L28 34Z" fill="#6980b9" stroke="none"/>
+    <path d="M-13 29L190 28L267 24L230 36H264L207 42L225 44L44 46L62 43L5 41L25 39L-11 36L28 34Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M28 48L115 46M58 51L102 50M144 45L192 44M165 49L216 47" stroke="#df3826" stroke-width="2"/>
+    <path d="M82-41V-77M36-41L80-62M83-60L136-41" stroke-width="1.7"/>
+    <circle cx="82" cy="-77" r="1.8" fill="#192e76" stroke="none"/>
+    <path d="M81-73C71-78 66-66 51-71Q55-65 49-60Q61-54 81-62Z" fill="#df3826" stroke-width="1.8"/>
+    <path d="M54-65Q59-63 69-67" stroke="#fffdf3" stroke-width="1.5"/>
+    <path d="M26 0H227L236 12H24Z" fill="#192e76"/>
+    <path d="M34 3V-35M71 3V-35M109 3V-35M147 3V-35M183 3V-35M220 3V-35" stroke-width="3"/>
+    <use href="#passenger" transform="translate(43 0) scale(.88)" fill="#ffdc83"/>
+    <use href="#passenger" transform="translate(56 0) scale(1.12)" fill="#df3826"/>
+    <use href="#passenger" x="90" fill="#fffdf3"/>
+    <use href="#passenger" transform="translate(101 0) scale(.71)" fill="#a7edcf"/>
+    <use href="#passenger" x="128" fill="#d6c5fd"/>
+    <use href="#passenger" transform="translate(155 0) scale(.81)" fill="#df3826"/>
+    <use href="#passenger" transform="translate(167 0) scale(1.11)" fill="#ffdc83"/>
+    <path d="M59-8L66-15L64-20M123-8L117-10M173-9L179-9M86-10L84-9V-14M52-17L60-18M160-18H172" stroke-width="2"/>
+    <path d="M27-7H209M9 1V-12H32M232-4L264-9V-17M241-4V-14L264-18M253-6V-15" stroke-width="1.9"/>
+    <path d="M182 1V-32H212L232-12L233 3Z" fill="#fffdf3"/>
+    <path d="M187-24H208L222-12H187Z" fill="#79d9ff" stroke-width="2"/>
+    <path d="M200-24V-12M187-6H226" stroke-width="1.7"/>
+    <path d="M204-14L210-21" stroke="#fffdf3" stroke-width="1.8"/>
+    <path d="M18-35L28-45Q115-47 216-45L228-35Z" fill="#fff1b8"/>
+    <path d="M18-35L28-45H42L33-35ZM48-35L55-46H69L63-35ZM78-35L82-46H96L93-35ZM108-35L109-46H123V-35ZM138-35L137-46H151L153-35ZM168-35L165-45H179L183-35ZM198-35L191-45H205L213-35Z" fill="#df3826" stroke="none"/>
+    <path d="M18-35L28-45Q115-47 216-45L228-35Z" stroke-width="2"/>
+    <g transform="translate(18 -35)">
+      <use href="#valance"/><use href="#valance" x="30"/><use href="#valance" x="60"/>
+      <use href="#valance" x="90"/><use href="#valance" x="120"/><use href="#valance" x="150"/><use href="#valance" x="180"/>
+    </g>
+    <path d="M-1-2Q141 11 234-1L278-10Q264 18 237 34Q139 39 27 34Q7 22-1-2Z" fill="#fffdf3" stroke-width="3"/>
+    <path d="M3 7Q124 20 238 7L273-1Q259 22 237 34Q139 39 27 34Q10 25 3 7Z" fill="#df3826"/>
+    <path d="M13 22Q149 34 254 20Q247 28 237 34Q139 39 27 34L13 22Z" fill="#102544"/>
+    <path d="M13 16L41 18M79 20L113 21M146 20L174 19M210 17L242 13" stroke="#ffdc83" stroke-width="2.4"/>
+    <path d="M223 23L237 7L273-1L254 20Z" fill="url(#hatch)" stroke="none"/>
+    <use href="#fender" x="57" y="15"/><use href="#fender" x="130" y="18"/><use href="#fender" x="200" y="15"/>
+    <path d="M-47 26Q-19 19 2 28Q14 31 27 32L63 35M208 36Q251 33 264 20Q270 12 281 16Q289 12 295 15" stroke="#fffdf3" stroke-width="4"/>
+    <path d="M-51 24Q-41 24-29 21Q-13 18 1 25M-21 31Q-8 28 6 32Q13 36 33 36M239 36Q260 32 270 22Q276 15 283 19M266 29Q276 22 290 23" stroke-width="1.8"/>
+    <path d="M264 17L269 13M279 10L282 9M291 16L301 17M-37 31L-44 33" stroke-width="1.8"/>
+  </g>
+</svg>

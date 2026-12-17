@@ -1,0 +1,27 @@
+Agent tool artwork
+
+These unmodified SVG files identify the linked products. Product names and
+trademarks belong to their respective owners. No endorsement is implied.
+
+t3-code.svg
+Copyright (c) 2026 T3 Tools Inc. MIT; complete notice: LICENSE-T3.txt.
+Source:
+https://github.com/pingdotgg/t3code/blob/4d11ab3b426fca686e00d2e12d429c298f309357/assets/prod/logo.svg
+
+pebrel.svg
+Unmodified Pebrel Titanium application icon (upstream name: nebula-titanium.svg).
+Distributed with the upstream repository's GNU General Public License version 3;
+complete text: LICENSE-Pebrel.txt. No separate SVG copyright notice was present.
+The SVG is the source form and is included here alongside this notice.
+Source:
+https://github.com/Kuddev/pebrel/blob/802dd1a502548e4e3a64d4d08eb9fdba36a695a2/extra/logo/nebula-titanium.svg
+Upstream license:
+https://github.com/Kuddev/pebrel/blob/802dd1a502548e4e3a64d4d08eb9fdba36a695a2/LICENSE
+
+claude-code.svg, codex.svg, antigravity.svg
+Copyright (c) 2023 LobeHub. MIT; complete notice: LICENSE-LobeHub.txt.
+Third-party artwork from lobehub/lobe-icons, commit:
+5034719d101444e1e5931831bdc1a858c9111f8a
+Source directory:
+https://github.com/lobehub/lobe-icons/tree/5034719d101444e1e5931831bdc1a858c9111f8a/packages/static-svg/icons
+Original filenames: claudecode-color.svg, codex.svg, antigravity-color.svg.

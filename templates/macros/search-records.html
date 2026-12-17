@@ -1,0 +1,11 @@
+{% macro json(value) -%}
+  {{- value | json_encode | replace(from="<", to="\u003c") | safe -}}
+{%- endmacro json %}
+
+{% macro record(title, url, section, text) -%}
+  {%- set plain = text | striptags | replace(from="&lt;", to="<") | replace(from="&gt;", to=">") | replace(from="&quot;", to='"') | replace(from="&#39;", to="'") | replace(from="&amp;", to="&") -%}
+  {"title": {{ search::json(value=title) }},
+   "url": {{ search::json(value=url) }},
+   "section": {{ search::json(value=section) }},
+   "text": {{ search::json(value=plain) }}},
+{%- endmacro record %}

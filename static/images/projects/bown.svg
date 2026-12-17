@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+  <title id="title">Bown — Windows release preparation</title>
+  <desc id="desc">Bown initializes explicit inputs in bown.toml, packages prebuilt Windows x64 files into an unsigned ZIP, and verifies archive and payload bytes against a JSON inventory.</desc>
+  <defs>
+    <pattern id="rules" width="960" height="30" patternUnits="userSpaceOnUse">
+      <path d="M0 29H960" stroke="#192e76" stroke-opacity=".12" stroke-width="1.3"/>
+    </pattern>
+    <pattern id="hatch" width="12" height="14" patternUnits="userSpaceOnUse">
+      <path d="M-2 9L6-2M1 16L14-2M9 17L15 9" fill="none" stroke="#192e76" stroke-opacity=".45" stroke-width="1.5"/>
+    </pattern>
+    <path id="sheet" d="M1 13Q1 1 14 1L240 0Q253 0 253 13L255 268Q255 281 242 281L14 283Q0 283 0 270Z"/>
+    <path id="folder" d="M0 211L15 90Q17 78 30 78L320 73Q334 73 332 87L316 207Q315 220 301 220L13 224Q-2 224 0 211Z"/>
+    <path id="check" d="M-11 0L-3 8L13-11"/>
+  </defs>
+
+  <rect width="960" height="640" fill="#fffdf3"/>
+  <rect width="960" height="640" fill="url(#rules)"/>
+  <path d="M52 0V640" fill="none" stroke="#df3826" stroke-opacity=".27" stroke-width="1.5"/>
+
+  <g transform="translate(76 72) rotate(-2)">
+    <path d="M-12 44L163 38L194 51L179 67L-8 73Z" fill="#d6e8fc"/>
+    <text x="0" y="61" fill="#192e76" font-family="Poppins,Arial,sans-serif" font-size="68" font-weight="700" letter-spacing="-3">Bown</text>
+    <path d="M0 78Q79 68 179 76M21 87Q81 79 137 83" fill="none" stroke="#df3826" stroke-linecap="round" stroke-width="4"/>
+    <path d="M177 18L186 0M193 26L211 12M201 42L220 39" fill="none" stroke="#df3826" stroke-linecap="round" stroke-width="4"/>
+  </g>
+  <text x="78" y="189" fill="#047553" font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="600" letter-spacing="2">WINDOWS X64 · RELEASE PREPARATION</text>
+
+  <!-- Init: a configuration sheet with sketched TOML sections and key/value pairs. -->
+  <g stroke="#192e76" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(101 220) rotate(5)">
+      <use href="#sheet" transform="translate(7 9)" fill="url(#hatch)" stroke="none"/>
+      <use href="#sheet" fill="#f9bfd6" stroke-width="4"/>
+      <use href="#sheet" fill="url(#hatch)" stroke="none" opacity=".5"/>
+      <path d="M19 27H88M19 42H68M19 78H66M19 100H95M19 122H78M19 166H87M19 188H97M19 210H83" fill="none" stroke-width="3"/>
+      <path d="M19 243H88V264H19Z" fill="#fff1b8" stroke-width="2.5"/>
+    </g>
+    <g transform="translate(115 243) rotate(-6)">
+      <use href="#sheet" transform="translate(10 10)" fill="url(#hatch)" stroke="none"/>
+      <use href="#sheet" fill="#d6c5fd" stroke-width="4.5"/>
+      <use href="#sheet" fill="url(#hatch)" stroke="none" opacity=".36"/>
+      <path d="M18 20L235 18L236 70L18 71Z" fill="#fffdf3" stroke-width="3"/>
+      <path d="M34 30H51L61 40V60H34Z" fill="#79d9ff" stroke-width="2.5"/>
+      <path d="M51 30V40H61M41 47H54M41 53H50" fill="none" stroke-width="2"/>
+      <text x="76" y="54" fill="#192e76" stroke="none" font-family="Consolas,monospace" font-size="27" font-weight="700">bown.toml</text>
+      <g fill="none">
+        <path d="M34 88H27V106H34M105 88H112V106H105M34 172H27V190H34M86 172H93V190H86" stroke-width="3"/>
+        <path d="M44 97H95M44 181H76" stroke="#df3826" stroke-width="6"/>
+        <path d="M29 126H82M29 149H65M29 211H76" stroke-width="5"/>
+        <path d="M96 123H109M96 129H109M79 146H92M79 152H92M90 208H103M90 214H103" stroke-width="2.5"/>
+        <path d="M126 126H209M108 149H170M119 211H157" stroke="#047553" stroke-width="5"/>
+        <path d="M19 235H235" stroke-width="2" stroke-dasharray="5 7"/>
+      </g>
+      <text x="23" y="265" fill="#192e76" stroke="none" font-family="Consolas,monospace" font-size="20" font-weight="700">explicit inputs</text>
+      <path d="M209 248L217 256L209 264M222 265H233" fill="none" stroke="#047553" stroke-width="3"/>
+      <g transform="translate(173 218) rotate(-38)" stroke-width="3">
+        <path d="M0 0L27-12H144V12H27Z" fill="#fff1b8"/>
+        <path d="M0 0L10-4V4Z" fill="#192e76"/>
+        <path d="M27-12H143V12H27L31 4L26-3Z" fill="#ffca63"/>
+        <path d="M31 4H127M27-3H126" fill="none" stroke-width="2"/>
+        <path d="M142-12H158Q165-12 165-5V5Q165 12 158 12H142Z" fill="#fb7d73"/>
+        <path d="M128-13H143V13H128Z" fill="#c8f2dc"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Package: the prebuilt files slip into a zippered folder. -->
+  <g transform="translate(502 75) rotate(4)" stroke="#192e76" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#folder" transform="translate(10 12)" fill="url(#hatch)" stroke="none"/>
+    <path d="M0 211L-2 19Q-2 6 11 6H87Q98 6 104 13L119 29H293Q306 29 306 42L304 205L13 223Q0 223 0 211Z" fill="#ffca63" stroke-width="4.5"/>
+    <path d="M80-6L294 3L291 145H76Z" fill="#f9bfd6" stroke-width="3.5"/>
+    <g transform="translate(36 -6) rotate(-5)">
+      <path d="M0 0H243V127H0Z" fill="#fffdf3" stroke-width="3.5"/>
+      <path d="M0 0H243V24H0Z" fill="#79d9ff" stroke-width="3"/>
+      <path d="M180 16H191M203 8H212V17H203ZM223 8L232 17M232 8L223 17" fill="none" stroke-width="2.3"/>
+      <path d="M16 39H44V66H16Z" fill="#79d9ff" stroke-width="2.5"/>
+      <path d="M30 39V66M16 52H44" fill="none" stroke-width="2.3"/>
+      <text x="59" y="59" fill="#192e76" stroke="none" font-family="Consolas,monospace" font-size="19" font-weight="700">prebuilt files</text>
+    </g>
+    <use href="#folder" fill="#ffde87" stroke-width="4.5"/>
+    <use href="#folder" fill="url(#hatch)" stroke="none" opacity=".35"/>
+    <path d="M39 100L220 96L219 196L37 199Z" fill="#fffdf3" stroke-width="3"/>
+    <text x="129" y="140" fill="#192e76" stroke="none" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="34" font-weight="700">package</text>
+    <path d="M50 154L206 151" fill="none" stroke-width="2" stroke-dasharray="5 7"/>
+    <text x="128" y="182" fill="#047553" stroke="none" text-anchor="middle" font-family="Consolas,monospace" font-size="21" font-weight="700">unsigned ZIP</text>
+    <g transform="translate(263 74) skewX(-6)">
+      <path d="M0 0H25V146H0Z" fill="#fffdf3" stroke-width="3"/>
+      <path d="M1 7H14M11 17H24M1 27H14M11 37H24M1 47H14M11 57H24M1 67H14M11 77H24M1 87H14M11 97H24M1 107H14M11 117H24M1 127H14M11 137H24" fill="none" stroke-width="6"/>
+      <path d="M-6 56Q-7 51 0 51H25Q31 51 31 57L26 81H-1Z" fill="#79d9ff" stroke-width="3.5"/>
+      <path d="M4 69H21L28 111Q29 117 23 117H2Q-4 117-3 111ZM6 97L5 108H20L18 97Z" fill="#d6e8fc" fill-rule="evenodd" stroke-width="3"/>
+    </g>
+  </g>
+
+  <g fill="none" stroke="#df3826" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5">
+    <path d="M396 215C439 196 464 136 437 129C410 122 417 163 446 150Q466 141 478 106M843 181C890 176 919 210 890 233C858 255 849 211 883 219C923 229 925 281 862 319" stroke-dasharray="6 10"/>
+    <path d="M452 115L479 103L483 132M869 290L858 321L889 318"/>
+  </g>
+
+  <!-- Verify: the JSON inventory covers both archive and payload bytes. -->
+  <g transform="translate(458 349) rotate(-2)">
+    <rect x="9" y="10" width="436" height="184" rx="13" fill="url(#hatch)" opacity=".8"/>
+    <rect width="436" height="184" rx="12" fill="#07142a" stroke="#192e76" stroke-width="5"/>
+    <path d="M0 46V14Q0 0 14 0H422Q436 0 436 14V46Z" fill="#c8f2dc" stroke="#192e76" stroke-width="4"/>
+    <g stroke="#192e76" stroke-width="2">
+      <circle cx="24" cy="23" r="7" fill="#fb7d73"/>
+      <circle cx="48" cy="23" r="7" fill="#ffcf62"/>
+      <circle cx="72" cy="23" r="7" fill="#53c396"/>
+    </g>
+    <text x="218" y="31" fill="#192e76" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="24" font-weight="600">verify</text>
+    <g font-family="Consolas,monospace" font-size="22" font-weight="700">
+      <text x="21" y="86" fill="#ffdc83"><tspan fill="#79d9ff">{}</tspan> JSON inventory</text>
+      <text x="376" y="86" text-anchor="middle" fill="#f9b6d6" font-size="18">SHA-256</text>
+      <text x="67" y="124" fill="#e6f2ff">archive bytes</text>
+      <text x="67" y="161" fill="#e6f2ff">payload bytes</text>
+    </g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34 100V154H52M34 117H52" stroke="#79d9ff" stroke-width="2.5"/>
+      <use href="#check" transform="translate(375 116)" stroke="#a7f3d0" stroke-width="4.5"/>
+      <use href="#check" transform="translate(375 153)" stroke="#a7f3d0" stroke-width="4.5"/>
+    </g>
+  </g>
+
+  <g fill="none" stroke-linecap="round">
+    <path d="M71 333L50 321M68 350L37 351M70 367L52 379M917 385L937 373M923 403L948 401" stroke="#df3826" stroke-width="4"/>
+    <path d="M73 556Q205 541 355 554M542 557Q712 568 891 550" stroke="#192e76" stroke-width="2.2"/>
+    <path d="M410 542L421 531L433 541" stroke="#047553" stroke-width="3"/>
+  </g>
+  <text x="490" y="588" fill="#192e76" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="600" letter-spacing="2">INIT · PACKAGE · VERIFY · SHA-256 · ZIP · JSON</text>
+</svg>

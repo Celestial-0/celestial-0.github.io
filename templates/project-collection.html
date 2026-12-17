@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% import "macros/projects.html" as projects %}
+{% import "macros/site-elements.html" as elements %}
+
+{% block content %}
+  <main class="main" id="main">
+    <section class="work section published-collection" id="top" aria-labelledby="collection-title">
+      <div class="container">
+        <nav class="return-links" aria-label="Return navigation">
+          <a href="{{ home_target }}#{{ section.extra.homepage_fragment }}">← Homepage {{ section.title }}</a>
+        </nav>
+        <h1 class="section__title" id="collection-title">{{ section.extra.heading }} <em>{{ section.extra.heading_emphasis }}</em></h1>
+        <h2 class="section__intro">{{ section.extra.intro }}</h2>
+        <div class="projects-grid">
+          {{ projects::cards(collection=section) }}
+        </div>
+        <div class="deprecated-projects" id="deprecated" role="region" aria-labelledby="deprecated-title">
+          <div class="deprecated-projects__heading">
+            <h2 id="deprecated-title">{{ section.extra.deprecated_heading }}</h2>
+            <p>{{ section.extra.deprecated_intro }}</p>
+          </div>
+          {{ projects::deprecated(collection=section) }}
+        </div>
+        <div class="published-return">
+          {{ elements::stack_link(href=home_target ~ '#projects', text="back to the portfolio", dark=true) }}
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock content %}

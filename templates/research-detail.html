@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% import "macros/body-rendering.html" as body %}
+{% import "macros/site-elements.html" as elements %}
+{% import "macros/narratives.html" as narratives %}
+
+{% block content %}
+  {% set collection = get_section(path="research/_index.md") %}
+  <main class="main" id="main">
+    <article class="research section entry-page" id="top" aria-labelledby="entry-title">
+      <div class="container">
+        <nav class="return-links" aria-label="Return navigation">
+          <a href="{{ collection.permalink }}">← All Research</a>
+          <a href="{{ home_target }}#{{ page.extra.legacy_id }}-entry">Homepage overview</a>
+        </nav>
+        <h1 class="section__title" id="entry-title">{{ page.title }}</h1>
+        <p class="entry-page__subtitle">{{ page.extra.subtitle }}</p>
+        <p class="entry-page__period">{{ page.extra.period }}</p>
+        <div class="entry-page__body prose">
+          {{ body::render(entry=page, prefix=page.extra.id ~ '-body') }}
+        </div>
+        {{ narratives::research_illustration(entry=page) }}
+        <div class="published-return">
+          {{ elements::stack_link(href=collection.permalink, text="all research", dark=true) }}
+          {{ elements::stack_link(href=home_target ~ '#research', text="back to the portfolio") }}
+        </div>
+      </div>
+    </article>
+  </main>
+{% endblock content %}

@@ -1,0 +1,83 @@
+{# Scope IDs and local links to their owning body; shared section fragments stay intact.
+   full_html also covers headings after an overview's summary boundary. #}
+{% macro body_anchors(html, prefix, full_html, detail_url="") -%}
+  {%- set scoped = html | regex_replace(pattern='id="([^"]+)"', rep='id="' ~ prefix ~ '-$1"') -%}
+  {%- for fragment in scoped | split(pat='href="#') -%}
+    {%- if not loop.first -%}
+      {%- set id = fragment | split(pat='"') | first -%}
+      {%- if full_html is containing('id="' ~ id ~ '"') -%}
+        href="{% if detail_url and html is not containing('id="' ~ id ~ '"') %}{{ detail_url }}{% endif %}#{{ prefix }}-
+      {%- else -%}
+        href="#
+      {%- endif -%}
+    {%- endif -%}
+    {{- fragment | safe -}}
+  {%- endfor -%}
+{%- endmacro body_anchors %}
+
+{# Zola resolves @/entry.md#heading before templates add body namespaces. #}
+{% macro entry_links(html, entry, prefix, destination) -%}
+  {%- set start = 'href="' ~ entry.permalink ~ '#' -%}
+  {%- for fragment in html | split(pat=start) -%}
+    {%- if not loop.first -%}
+      {%- set id = fragment | split(pat='"') | first -%}
+      {%- if entry.content is containing('id="' ~ id ~ '"') -%}
+        href="{{ destination }}#{{ prefix }}-
+      {%- else -%}
+        {{- start | safe -}}
+      {%- endif -%}
+    {%- endif -%}
+    {{- fragment | safe -}}
+  {%- endfor -%}
+{%- endmacro entry_links %}
+
+{% macro cross_entry_links(html) -%}
+  {%- set_global linked = html -%}
+  {%- for path in ["projects/_index.md", "research/_index.md"] -%}
+    {%- set collection = get_section(path=path) -%}
+    {%- for target in collection.pages -%}
+      {%- if linked is containing('href="' ~ target.permalink ~ '#') -%}
+        {%- set_global linked = body::entry_links(html=linked, entry=target, prefix=target.extra.id ~ "-body", destination=target.permalink) -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- set home_url = get_url(path="/", trailing_slash=true) -%}
+  {%- for path in ["experience/_index.md", "writing/_index.md"] -%}
+    {%- set collection = get_section(path=path) -%}
+    {%- for source in collection.extra.entries -%}
+      {%- set target = get_page(path=source) -%}
+      {%- if linked is containing('href="' ~ target.permalink ~ '#') -%}
+        {%- set_global linked = body::entry_links(html=linked, entry=target, prefix=target.extra.id ~ "-body", destination=home_url) -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- for source in ["about", "products", "orchestration", "contact"] -%}
+    {%- set target = get_page(path=source ~ ".md") -%}
+    {%- if linked is containing('href="' ~ target.permalink ~ '#') -%}
+      {%- set prefix = source ~ "-body" -%}
+      {%- if source == "products" -%}
+        {%- set prefix = "texforge-body" -%}
+      {%- endif -%}
+      {%- set_global linked = body::entry_links(html=linked, entry=target, prefix=prefix, destination=home_url) -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {{- linked | safe -}}
+{%- endmacro cross_entry_links %}
+
+{% macro render(entry, prefix, overview=false) %}
+  {% set content = entry.content %}
+  {% set detail_url = "" %}
+  {% if overview and entry.summary %}
+    {% set content = entry.summary %}
+    {% set detail_url = entry.permalink %}
+  {% endif %}
+  {% set html = content | replace(from='href="' ~ entry.permalink ~ '#', to='href="#') %}
+  {% set scoped = body::body_anchors(html=html, prefix=prefix, full_html=entry.content, detail_url=detail_url) %}
+  {{ body::cross_entry_links(html=scoped) }}
+{% endmacro render %}
+
+{% macro render_markdown(markdown, prefix) -%}
+  {%- set html = markdown | markdown -%}
+  {%- set scoped = body::body_anchors(html=html, prefix=prefix, full_html=html) -%}
+  {{- body::cross_entry_links(html=scoped) -}}
+{%- endmacro render_markdown %}

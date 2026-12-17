@@ -1,0 +1,49 @@
+/* Shared optional choreography only. Component geometry and local states live with their owners. */
+/* The curtain owns the first press until the flight has finished. */
+#loading-screen { --curtain: .44s var(--ease-wipe) .03s; --flight: .36s; position: fixed; inset: 0; z-index: 9999; overflow: hidden; user-select: none; }
+#loading-screen::before { content: ""; position: absolute; inset: 0; background: var(--paper); transform-origin: top; transition: transform var(--curtain); }
+#loading-screen.loading--exit::before { transform: scaleY(0); }
+.loading__top { position: relative; display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.5rem); padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem) 0; }
+.loading__logo { flex-shrink: 0; width: clamp(96px, 16vw, 220px); aspect-ratio: 1; color: var(--ink); transition: transform var(--flight) var(--ease-wipe), color var(--flight) ease; }
+.loading__logo svg { stroke-width: 1.8; transition: stroke-width var(--flight) var(--ease-wipe); }
+.loading--exit .loading__logo svg { stroke-width: 3; }
+.loading__logo .nav__logo-path { stroke-dashoffset: 1; animation: logo-draw .24s ease forwards; }
+.loading__logo .nav__logo-path--letters { animation-duration: .18s; animation-delay: .14s; }
+@keyframes logo-draw { to { stroke-dashoffset: 0; } }
+.loading__track { flex: 1; height: clamp(2px, .2vw, 3px); overflow: hidden; background: #f0f0f0; transition: opacity .16s ease, transform .26s var(--ease-wipe); }
+.loading__fill { height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+.loading--exit .loading__track { opacity: 0; transform: scaleX(.6); transform-origin: right; }
+.loading__counter { position: absolute; right: clamp(1rem, 3vw, 2.5rem); bottom: calc(clamp(.5rem, 1.5vw, 1.25rem) - .14em); font-size: clamp(88px, 19vw, 360px); transition: transform var(--curtain); }
+.loading--exit .loading__counter { transform: translateY(-100vh); }
+.loading__digits { display: flex; height: 1em; overflow: hidden; font-weight: 300; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.loading__strip span { display: block; height: 1em; text-align: center; }
+/* Only animate entrances. Initializing offscreen elements should not start exit transitions. */
+.motion-ready [data-hero] { opacity: 0; transform: translateY(18px); }
+.motion-ready .hero-revealed [data-hero] { opacity: 1; transform: none; transition: opacity .36s var(--ease-out), transform .42s var(--ease-out); transition-delay: var(--hero-delay, 0s); }
+.intro-interrupted .hero-revealed [data-hero] { transition: none; }
+@keyframes handwritten-wipe { to { mask-position: 0 0; } }
+.motion-ready [data-reveal] { opacity: 0; transform: translateY(clamp(12px, 2vh, 20px)); }
+.motion-ready [data-reveal].revealed { opacity: 1; transform: none; transition: opacity .4s var(--ease-out), transform .46s var(--ease-out); transition-delay: var(--reveal-delay, 0s); }
+.motion-ready [data-hero]:focus-within, .motion-ready [data-reveal]:focus-within,
+.motion-ready [data-reveal="instant"].revealed { opacity: 1; transform: none; transition: none; }
+/* Nested entrances (for example a newly selected tab panel) can also hide the outline. */
+.motion-ready [data-reveal="instant"] :focus-within { animation-duration: 0s; animation-delay: 0s; }
+.cursor-tag { position: fixed; inset: 0 auto auto 0; width: 0; height: 0; margin: 0; padding: 0; border: 0; overflow: visible; background: transparent; z-index: 10000; pointer-events: none; }
+.cursor-tag span { position: absolute; top: 22px; left: 14px; padding: 2px 8px; border-radius: 4px; white-space: nowrap; font: 500 12px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--tag-ink, #fff); background: var(--tag-bg, #000); opacity: 0; transform: translate(-6px, -4px) scale(.85); transform-origin: top left; transition: opacity .2s ease, transform .25s var(--ease-out); }
+.cursor-tag.is-on span { opacity: 1; transform: none; }
+.cursor-tag.is-up span { top: auto; bottom: 8px; }
+.cursor-tag.is-left span { left: auto; right: 8px; }
+html.lenis, html.lenis body { height: auto; }
+/* Full sections have their own padding. Native deep links within them need header clearance. */
+.lenis { scroll-padding-top: 0; scroll-behavior: auto; }
+.lenis .section [id]:not(.anchor-alias) { scroll-margin-top: var(--anchor-offset); }
+.lenis.lenis-stopped { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready [data-hero], .motion-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
+  #loading-screen { display: none; }
+  .loading__logo .nav__logo-path { stroke-dashoffset: 0; }
+}
+@media print {
+  #loading-screen, .cursor-tag { display: none; }
+  .motion-ready [data-hero], .motion-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
+}

@@ -1,0 +1,49 @@
+.building { z-index: 3; --section-accent: var(--accent-green); background: #c6f1ec; }
+.building-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); background: var(--paper); }
+.building-art {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1.25rem, 3.5cqi, 2.5rem);
+  padding: 2.5rem clamp(.875rem, 2.4vw, 1.5rem);
+  background: var(--lilac);
+  border-right: 2px solid var(--ink);
+}
+.building-art__label { font-size: .8125rem; letter-spacing: .055em; }
+.building-art__type { margin-top: .875rem; font: 400 clamp(2rem, 10cqi, 2.75rem)/1.18 var(--font-hand); color: var(--ink); }
+.building-art__type span { display: block; }
+.building-art__type span + span { margin-left: .8em; }
+.texforge-sketch {
+  width: min(100%, 32rem);
+  margin-inline: auto;
+  aspect-ratio: 960 / 760;
+  background: url("images/illustrations/texforge.svg") center / 100% 100% no-repeat;
+}
+@container (max-width: 24rem) {
+  .texforge-sketch {
+    aspect-ratio: 640 / 900;
+    background-image: url("images/illustrations/texforge.svg#narrow");
+  }
+}
+.building__body { padding: 2.5rem 2rem; }
+.building__status { font-size: .75rem; display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 1.5rem; }
+.building__status i { display: block; width: 7px; height: 7px; background: var(--accent-green); border-radius: 50%; }
+.building__body h3 { font-size: 1.75rem; margin-bottom: 1rem; }
+.building__description { font-size: .9rem; }
+.building__description ul { margin-block: 1.25rem 0; }
+.building__stack { margin-block: 1.5rem 2rem; color: var(--accent-green); font-size: .75rem; line-height: 1.8; }
+.building__body .stack-btn { font-size: .875rem; padding-inline: 1.25rem; }
+@media (max-width: 60rem) { .building-card { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } }
+@media (max-width: 40rem) {
+  .building-card { grid-template-columns: minmax(0, 1fr); }
+  .building-art { border-right: 0; border-bottom: 2px solid var(--ink); padding-block: 1.25rem; gap: 1.25rem; }
+  .building-art__type { display: flex; flex-wrap: wrap; column-gap: .3em; margin-top: .375rem; font-size: min(8cqi, 2rem); }
+  .building-art__type span + span { margin-left: 0; }
+  .building__body { padding: 1.5rem; }
+  .building__body h3 { font-size: 1.5rem; }
+}
+@media print {
+  .building-card { display: block; }
+  .building-art { display: none; }
+}

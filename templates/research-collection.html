@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% import "macros/narratives.html" as narratives %}
+
+{% block content %}
+  <main class="main" id="main">
+    <section class="research section published-collection" id="top" aria-labelledby="collection-title">
+      <div class="container">
+        <header class="research__overview">
+          <nav class="return-links" aria-label="Return navigation">
+            <a href="{{ home_target }}#research">← Homepage Research</a>
+          </nav>
+          <h1 class="section__title" id="collection-title">{{ section.extra.heading }} <em>{{ section.extra.heading_emphasis }}</em></h1>
+          <h2 class="section__intro">{{ section.extra.intro }}</h2>
+        </header>
+        {{ narratives::research(collection=section, published=true) }}
+      </div>
+    </section>
+  </main>
+{% endblock content %}

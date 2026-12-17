@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="360" viewBox="0 0 540 360" role="img" aria-labelledby="title desc">
+  <title id="title">An evening study desk</title>
+  <desc id="desc">An open laptop showing a terminal prompt rests on two bookmarked textbooks beside a steaming cup of chai and a sharpened pencil.</desc>
+  <defs>
+    <pattern id="hatch" width="10" height="12" patternUnits="userSpaceOnUse">
+      <path d="M-2 8L5-2M1 14L12-2M7 15L13 7" fill="none" stroke="#192e76" stroke-opacity=".45" stroke-width="1.5"/>
+    </pattern>
+    <path id="spark" d="M0-16Q2-2 13 0Q2 2 0 16Q-2 2-13 0Q-2-2 0-16Z"/>
+    <path id="keys" d="M0 0H205" fill="none" stroke="#192e76" stroke-width="10" stroke-linecap="butt" stroke-dasharray="14 3.4"/>
+    <path id="cup" d="M21 172Q21 164 30 163L106 164Q115 165 114 174L104 270Q102 283 68 283Q34 283 32 270Z"/>
+  </defs>
+
+  <g stroke="#192e76" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5">
+    <path d="M12 270L312 205L503 278L425 297L458 301L211 346L62 290L22 286Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M33 275L345 223L476 277L215 332L124 292L48 283Z" fill="#192e76" stroke="none" opacity=".18"/>
+
+    <!-- Two clothbound books. The rounded spines face the cup. -->
+    <path d="M111 221L363 185L473 242L466 274L477 281L212 328L104 267Q88 251 99 231Z" fill="#a7edcf" stroke-width="5"/>
+    <path d="M211 287L466 246Q457 260 468 276L211 320Q202 311 211 287Z" fill="#fffdf3" stroke-width="3.5"/>
+    <path d="M212 291L464 248L462 256L207 301Z" fill="#d6e8fc" stroke="none"/>
+    <path d="M220 304L318 287M330 284L411 271M267 304L384 284M418 269L450 264" stroke-width="2.2"/>
+    <path d="M112 222L219 280Q204 295 212 327L104 267Q85 248 112 222Z" fill="#53c396"/>
+    <path d="M98 239L209 299L212 326L104 267Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M126 232Q109 247 120 274M141 240Q127 255 135 283M190 266Q177 281 185 310" stroke-width="3"/>
+    <path d="M221 286L472 242M215 326L476 281" stroke-width="5"/>
+    <path d="M245 302L278 296L293 340L274 334L260 349Z" fill="#df3826" stroke-width="3.5"/>
+    <path d="M253 307L262 331" stroke="#ff946d" stroke-width="3"/>
+
+    <path d="M127 187L368 149L484 212L479 239L487 245L235 292L116 230Q106 205 127 187Z" fill="#d6c5fd" stroke-width="5"/>
+    <path d="M243 259L477 216Q472 230 480 240L240 284Q236 272 243 259Z" fill="#fffdf3" stroke-width="3.5"/>
+    <path d="M241 261L477 218L475 224L239 270Z" fill="#d6e8fc" stroke="none"/>
+    <path d="M247 274L346 256M312 268L446 243M413 244L462 235" stroke-width="2"/>
+    <path d="M128 187L244 251Q229 264 235 292L116 230Q106 209 128 187Z" fill="#a89aec"/>
+    <path d="M113 209L235 272L235 291L116 229Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M147 200L215 237L207 260L139 222Z" fill="#fff1b8" stroke-width="3"/>
+    <path d="M153 217L196 240" stroke-width="3"/>
+    <path d="M244 254L484 212L368 149L127 187Z" fill="#e8defc"/>
+    <path d="M375 250L403 245L426 256L398 263Z" fill="#ff946d" stroke-width="3"/>
+
+    <!-- Screen and keyboard share a hinge, each drawn in its own plane. -->
+    <g transform="matrix(.96 -.16 -.22 .94 170 49.4)">
+      <rect x="6" y="3" width="245" height="140" rx="12" fill="#857edd"/>
+      <rect width="245" height="140" rx="12" fill="#d6e8fc" stroke-width="5"/>
+      <rect x="12" y="13" width="221" height="116" rx="5" fill="#07142a" stroke-width="3"/>
+      <path d="M14 16H231V39H14Z" fill="#c8f2dc" stroke-width="2.6"/>
+      <g stroke-width="1.8">
+        <circle cx="29" cy="27" r="5.4" fill="#fb7d73"/>
+        <circle cx="46" cy="27" r="5.4" fill="#ffcf62"/>
+        <circle cx="63" cy="27" r="5.4" fill="#53c396"/>
+      </g>
+      <path d="M185 28H215" stroke-width="3.5"/>
+      <circle cx="123" cy="6.5" r="2.8" fill="#192e76" stroke="none"/>
+      <path d="M14 41H94L44 127H14ZM170 127L219 41H231V61L193 127Z" fill="#102544" stroke="none"/>
+      <path d="M84 62L113 84L84 105" stroke="#79d9ff" stroke-width="11"/>
+      <path d="M127 105H168" stroke="#ff946d" stroke-width="11"/>
+      <use href="#spark" transform="translate(184 66) scale(.64)" fill="#ffdc83" stroke="none"/>
+    </g>
+    <path d="M139 181L374 142L463 203V210Q461 216 451 217L240 253Q230 255 223 249L140 193Z" fill="#9fb6f3"/>
+    <path d="M141 185L228 242V251L140 192Z" fill="#5868ba" stroke-width="3"/>
+    <g transform="matrix(.96 -.16 1 .69 139 181)">
+      <path d="M0 0H245V89H0Z" fill="#d6e8fc"/>
+      <path d="M32 2H212" stroke-width="5.5"/>
+      <use href="#keys" x="19" y="15"/>
+      <use href="#keys" x="23" y="29"/>
+      <use href="#keys" x="19" y="43"/>
+      <path d="M23 57H37M41 57H55M59 57H74M79 57H163M167 57H181M185 57H199M203 57H217" stroke-width="10" stroke-linecap="butt"/>
+      <path d="M193 15H207" stroke="#df3826" stroke-width="10" stroke-linecap="butt"/>
+      <rect x="85" y="67" width="75" height="17" rx="3" fill="#fffdf3" stroke-width="2.5"/>
+    </g>
+    <path d="M315 230L361 222M169 204L183 214M193 220L200 225" stroke-width="3.5"/>
+
+    <!-- A ribbed glass of chai and three wisps of steam. -->
+    <use href="#cup" fill="#d6e8fc"/>
+    <path d="M27 181Q67 197 109 181L99 263Q96 274 68 274Q40 274 37 263Z" fill="#ff946d" stroke-width="3"/>
+    <path d="M35 202Q57 211 99 204L96 261Q58 271 39 261Z" fill="#ffca63" stroke="none"/>
+    <path d="M79 206L105 194L98 263Q93 272 74 273Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M34 190L42 254M49 197L54 264M68 199V266M87 197L82 264M101 191L94 256" stroke-width="3"/>
+    <path d="M43 199L47 231M60 212L62 254" stroke="#fffdf3" stroke-width="4"/>
+    <use href="#cup" stroke-width="4.5"/>
+    <ellipse cx="68" cy="170" rx="47" ry="16" fill="#fffdf3"/>
+    <ellipse cx="68" cy="172" rx="38" ry="10" fill="#c65d37" stroke-width="3"/>
+    <path d="M43 173Q50 168 70 169M77 170H84" stroke="#ffdc83" stroke-width="3"/>
+    <path d="M48 137C57 118 23 118 42 95M71 138C92 112 45 104 71 72M94 132C106 115 88 113 99 96" stroke-width="3.8"/>
+
+    <g transform="translate(309 342) rotate(-10)" stroke-width="3.5">
+      <path d="M6 6L42-5H209L218 9L206 20H45Z" fill="url(#hatch)" stroke="none"/>
+      <path d="M0 0L38-13H203Q216-13 216 0Q216 13 203 13H38Z" fill="#ffe4cc"/>
+      <path d="M0 0L14-5V5Z" fill="#192e76"/>
+      <path d="M38-13H184V13H38L43 5L38-2L43-7Z" fill="#ffca63"/>
+      <path d="M45-5H171M45 5H171" stroke-width="2.2"/>
+      <path d="M187-13H204Q216-13 216 0T204 13H187Z" fill="#fb7d73"/>
+      <path d="M170-14H190V14H170Z" fill="#a7edcf"/>
+      <path d="M177-12V12M183-12V12" stroke-width="2"/>
+    </g>
+    <path d="M136 69L104 53M149 52L129 20M166 38L162 20M437 55L454 31M445 73L483 61M448 93L468 97" stroke="#df3826" stroke-width="5"/>
+    <use href="#spark" transform="translate(451 144) scale(1.15)" fill="#fff1b8" stroke-width="3"/>
+    <use href="#spark" transform="translate(485 124) scale(.68)" fill="#79d9ff"/>
+    <path d="M50 304L100 306M82 316L121 316M476 186L510 178M487 196L500 194" stroke-width="2.8"/>
+  </g>
+</svg>

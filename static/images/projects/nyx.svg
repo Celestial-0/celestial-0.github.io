@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+  <title id="title">Nyx — encrypted real-time messaging</title>
+  <desc id="desc">A hand-drawn diagram of Nyx, a decentralized messaging platform. A Solana wallet signs in without a password. A locked envelope represents end-to-end encrypted messages sent over WebSockets to one person or a room. Redis Pub/Sub handles live delivery and PostgreSQL stores messages.</desc>
+  <defs>
+    <pattern id="rules" width="960" height="30" patternUnits="userSpaceOnUse">
+      <path d="M0 29H960" stroke="#192e76" stroke-opacity=".12" stroke-width="1.3"/>
+    </pattern>
+    <pattern id="hatch" width="12" height="14" patternUnits="userSpaceOnUse">
+      <path d="M-2 9L6-2M1 16L14-2M9 17L15 9" fill="none" stroke="#192e76" stroke-opacity=".45" stroke-width="1.5"/>
+    </pattern>
+    <path id="spark" d="M0-18Q2-4 13 0Q2 2 0 18Q-2 3-13 0Q-2-3 0-18Z"/>
+    <path id="pass" d="M1 14Q1 2 14 2L226 0Q239 0 239 13L241 288Q241 301 228 301L15 303Q2 303 2 290Z"/>
+    <path id="room" d="M0 0L279 1L277 257L1 254Z"/>
+  </defs>
+
+  <rect width="960" height="640" fill="#fffdf3"/>
+  <rect width="960" height="640" fill="url(#rules)"/>
+  <path d="M52 0V640" fill="none" stroke="#df3826" stroke-opacity=".27" stroke-width="1.5"/>
+
+  <g transform="translate(76 72) rotate(-2)">
+    <path d="M-13 45L168 38L196 51L180 66L-9 73Z" fill="#e8defc"/>
+    <text x="0" y="61" fill="#192e76" font-family="Poppins,Arial,sans-serif" font-size="70" font-weight="700" letter-spacing="-3">Nyx</text>
+    <path d="M158 13C125 15 125 62 157 62Q174 62 181 47C160 53 148 30 158 13Z" fill="#ffca63" stroke="#192e76" stroke-width="3.5" stroke-linejoin="round"/>
+    <use href="#spark" transform="translate(177 24) scale(.65)" fill="#fffdf3" stroke="#192e76" stroke-width="3"/>
+    <path d="M1 84Q83 77 171 80M20 92Q63 85 117 89M188 12L197-6M202 23L221 10M208 40L227 38" fill="none" stroke="#df3826" stroke-linecap="round" stroke-width="4"/>
+  </g>
+
+  <!-- A signed Solana wallet pass, with an extra sheet tucked behind it. -->
+  <g stroke="#192e76" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(66 232) rotate(-9)">
+      <use href="#pass" fill="#f9bfd6" stroke-width="4"/>
+      <use href="#pass" fill="url(#hatch)" stroke="none" opacity=".58"/>
+      <path d="M17 24V259M17 275V284" fill="none" stroke-width="2.5" stroke-dasharray="5 9"/>
+    </g>
+    <g transform="translate(98 212) rotate(-4)">
+      <use href="#pass" fill="#d6c5fd" stroke-width="4.5"/>
+      <use href="#pass" fill="url(#hatch)" stroke="none" opacity=".36"/>
+      <path d="M18 18L222 17V68L18 69Z" fill="#fffdf3" stroke-width="3"/>
+      <path d="M49 42A10 10 0 1 1 55 35L68 48L67 56L59 55V50L54 49Z" fill="#ffca63" stroke-width="2.5"/>
+      <circle cx="43" cy="30" r="2.5" fill="#192e76" stroke="none"/>
+      <text x="145" y="51" text-anchor="middle" fill="#192e76" stroke="none" font-family="Poppins,Arial,sans-serif" font-size="24" font-weight="600">wallet auth</text>
+
+      <g transform="translate(36 81) rotate(3 85 76)">
+        <path d="M0 55Q0 39 16 39L151 36Q162 36 162 47V123H1Z" fill="#23547b" stroke-width="3.5"/>
+        <g transform="translate(11 29) rotate(-16)">
+          <rect width="116" height="68" rx="6" fill="#79d9ff" stroke-width="3"/>
+          <path d="M1 13H115V26H1Z" fill="#192e76" stroke="none"/>
+        </g>
+        <g transform="translate(48 12) rotate(7)">
+          <rect width="108" height="66" rx="6" fill="#fff1b8" stroke-width="3"/>
+          <rect x="12" y="12" width="22" height="16" rx="3" fill="#ffca63" stroke-width="2"/>
+          <path d="M47 14H91M47 24H77" fill="none" stroke-width="3"/>
+        </g>
+        <path d="M1 51Q4 59 18 59L151 57Q163 57 163 70V128Q163 141 150 141L17 143Q1 143 1 128Z" fill="#07142a" stroke-width="4"/>
+        <path d="M148 71L16 72V130L146 128" fill="none" stroke="#79d9ff" stroke-width="1.8" stroke-dasharray="4 6"/>
+        <g stroke="none">
+          <path d="M41 83H85L76 92H32Z" fill="#a7f3d0"/>
+          <path d="M32 96H76L85 105H41Z" fill="#79d9ff"/>
+          <path d="M41 109H85L76 118H32Z" fill="#c4b5fd"/>
+        </g>
+        <path d="M169 81H129C105 81 105 115 129 115H169Z" fill="#f9bfd6" stroke-width="3.5"/>
+        <circle cx="131" cy="98" r="6" fill="#ffca63" stroke-width="2.5"/>
+        <circle cx="162" cy="134" r="22" fill="#a7edcf" stroke-width="3.5"/>
+        <path d="M151 134L159 142L174 125" fill="none" stroke="#047553" stroke-width="5"/>
+      </g>
+      <path d="M20 252H221" fill="none" stroke-width="2" stroke-dasharray="5 7"/>
+      <text x="120" y="284" fill="#192e76" stroke="none" text-anchor="middle" font-family="Consolas,monospace" font-size="17" font-weight="700">Solana · no password</text>
+    </g>
+  </g>
+
+  <!-- The message travels from the wallet to the room. -->
+  <g fill="none" stroke="#df3826" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M231 184Q265 144 296 159Q318 171 299 182Q276 191 284 163Q290 142 324 128M520 63C562 14 609 57 590 82C575 104 553 78 573 63Q598 43 615 99" stroke-dasharray="6 10"/>
+    <path d="M299 124L329 126L316 152M594 91L616 104L623 78"/>
+  </g>
+
+  <!-- A night-sky envelope sealed with a brass padlock. -->
+  <g transform="translate(338 104) rotate(-8)" stroke="#192e76" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M10 12L231 10L229 162L12 164Z" fill="url(#hatch)" stroke="none" opacity=".8"/>
+    <path d="M0 1L218 0L219 149L2 151Z" fill="#79d9ff" stroke-width="4.5"/>
+    <path d="M2 150L110 57L219 149Z" fill="#d6c5fd" stroke-width="3.5"/>
+    <path d="M2 150L110 57L219 149Z" fill="url(#hatch)" stroke="none" opacity=".36"/>
+    <path d="M0 1L218 0L117 91Q109 98 101 91Z" fill="#102544" stroke-width="4.5"/>
+    <g fill="#fffdf3" stroke="none">
+      <use href="#spark" transform="translate(51 24) scale(.56)"/>
+      <use href="#spark" transform="translate(156 35) scale(.45)"/>
+      <circle cx="77" cy="38" r="2.1"/><circle cx="144" cy="15" r="2.5"/><circle cx="185" cy="17" r="1.8"/>
+    </g>
+    <path d="M73 28L106 12M87 27L100 21" fill="none" stroke="#79d9ff" stroke-width="2.5"/>
+    <path d="M11 45V78M207 66V94M34 139H57M159 137H182" fill="none" stroke="#fffdf3" stroke-width="3"/>
+    <path d="M81 79V61C81 22 138 22 138 60V79H125V60C125 39 94 39 94 61V79Z" fill="#e6f2ff" stroke-width="3.5"/>
+    <rect x="69" y="69" width="81" height="61" rx="9" fill="#ffca63" stroke-width="4"/>
+    <path d="M79 86V79H95M79 96V94" fill="none" stroke="#fffdf3" stroke-width="4"/>
+    <path d="M103 115L106 102A9 9 0 1 1 114 102L117 115Z" fill="#192e76" stroke-width="2"/>
+  </g>
+
+  <!-- One-to-one and room conversations share the encrypted route. -->
+  <g transform="translate(635 61) rotate(4)" stroke="#192e76" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#room" transform="translate(10 11)" fill="url(#hatch)" stroke="none" opacity=".8"/>
+    <use href="#room" fill="#a7edcf" stroke-width="4.5"/>
+    <use href="#room" fill="url(#hatch)" stroke="none" opacity=".32"/>
+    <path d="M16 20L262 19L261 68L17 69Z" fill="#fffdf3" stroke-width="3"/>
+    <path d="M34 43V37C34 25 51 25 51 37V43" fill="none" stroke-width="3"/>
+    <path d="M30 42H55V59H30Z" fill="#fff1b8" stroke-width="2.5"/>
+    <path d="M42 49V53" fill="none" stroke-width="3.5"/>
+    <text x="158" y="51" text-anchor="middle" fill="#192e76" stroke="none" font-family="Poppins,Arial,sans-serif" font-size="22" font-weight="600">encrypted room</text>
+    <path d="M84-13L194-17L199-7L193 1L198 11L86 14L90 5L83-3Z" fill="#ffcf76" stroke-width="2.3"/>
+
+    <circle cx="44" cy="110" r="24" fill="#fff1b8" stroke-width="3"/>
+    <circle cx="44" cy="110" r="9" fill="#ffca63" stroke-width="2.5"/>
+    <path d="M44 94V97M44 123V126M28 110H31M57 110H60M33 99L35 101M53 119L55 121M33 121L35 119M53 101L55 99" stroke-width="2.5"/>
+    <path d="M86 120V94Q86 84 97 84H220Q232 84 232 96V120Q232 132 220 132H95L76 136Z" fill="#f9bfd6" stroke-width="3"/>
+    <path d="M104 101H212M104 115H173" fill="none" stroke-width="3.5"/>
+    <circle cx="234" cy="174" r="24" fill="#102544" stroke-width="3"/>
+    <path d="M233 159C214 163 219 189 235 188Q246 187 248 178Q231 181 233 159Z" fill="#ffca63" stroke="none"/>
+    <use href="#spark" transform="translate(243 166) scale(.33)" fill="#fffdf3" stroke="none"/>
+    <path d="M190 184V158Q190 149 179 149H77Q65 149 65 161V184Q65 196 77 196H180L200 200Z" fill="#fffdf3" stroke-width="3"/>
+    <g fill="#192e76" stroke="none">
+      <circle cx="88" cy="173" r="4.5"/><circle cx="106" cy="173" r="4.5"/><circle cx="124" cy="173" r="4.5"/>
+    </g>
+    <path d="M145 175L153 183L166 167M163 180L166 183L179 167" fill="none" stroke="#047553" stroke-width="3.5"/>
+    <path d="M19 212H257" fill="none" stroke-width="2" stroke-dasharray="5 7"/>
+    <text x="139" y="241" text-anchor="middle" fill="#192e76" stroke="none" font-family="Consolas,monospace" font-size="20" font-weight="700">1:1 · rooms</text>
+  </g>
+
+  <!-- WebSocket transport and the two backing services. -->
+  <g transform="translate(0 5)" stroke="#192e76" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M478 252V278M478 309V344M470 260L478 250L486 260M470 335L478 345L486 335" fill="none"/>
+    <path d="M392 285L547 278L564 288L550 305L400 309Z" fill="#fff1b8" stroke="none"/>
+    <text x="478" y="300" text-anchor="middle" transform="rotate(-2 478 300)" fill="#192e76" stroke="none" font-family="Consolas,monospace" font-size="21" font-weight="700">WebSockets</text>
+  </g>
+  <g transform="translate(386 366) rotate(-2)">
+    <rect x="8" y="10" width="512" height="158" rx="13" fill="url(#hatch)" opacity=".8"/>
+    <rect width="512" height="158" rx="12" fill="#07142a" stroke="#192e76" stroke-width="5"/>
+    <path d="M0 44V14Q0 0 14 0H498Q512 0 512 14V44Z" fill="#c8f2dc" stroke="#192e76" stroke-width="4"/>
+    <circle cx="24" cy="22" r="7" fill="#fb7d73" stroke="#192e76" stroke-width="2"/><circle cx="48" cy="22" r="7" fill="#ffcf62" stroke="#192e76" stroke-width="2"/><circle cx="72" cy="22" r="7" fill="#53c396" stroke="#192e76" stroke-width="2"/>
+    <text x="256" y="29" text-anchor="middle" fill="#192e76" font-family="Poppins,Arial,sans-serif" font-size="20" font-weight="600">real-time delivery</text>
+    <path d="M459 17H489L482 10M490 27H460L467 34" fill="none" stroke="#192e76" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M237 61V141" fill="none" stroke="#79d9ff" stroke-width="2" stroke-dasharray="5 7" opacity=".65"/>
+
+    <g transform="translate(26 69)" stroke="#07142a" stroke-linejoin="round" stroke-width="2.5">
+      <path d="M0 38L36 24L72 38V49L36 65L0 49Z" fill="#d94e53"/>
+      <path d="M0 26L36 12L72 26V37L36 53L0 37Z" fill="#fb7d73"/>
+      <path d="M0 14L36 0L72 14V25L36 41L0 25Z" fill="#d94e53"/>
+      <path d="M0 14L36 0L72 14L36 30Z" fill="#fb7d73"/>
+      <ellipse cx="23" cy="15" rx="8" ry="3.5" fill="#fffdf3" stroke="none"/>
+      <path d="M36 5L40 8L47 9L40 11L37 14L34 11L27 10L33 8ZM33 22L44 16L57 17Z" fill="#fffdf3" stroke="none"/>
+    </g>
+    <g transform="translate(267 68)" stroke="#07142a" stroke-width="2.5">
+      <path d="M0 11V54C0 70 63 70 63 54V11Z" fill="#79d9ff"/>
+      <path d="M0 25C0 41 63 41 63 25M0 40C0 56 63 56 63 40" fill="none"/>
+      <ellipse cx="31.5" cy="11" rx="31.5" ry="11" fill="#d6e8fc"/>
+      <path d="M11 25V29M11 40V44M11 55V59" stroke="#fffdf3" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g font-family="Consolas,monospace" font-size="23" font-weight="700" fill="#e6f2ff">
+      <text x="117" y="96">Redis</text>
+      <text x="117" y="126" fill="#f9b6d6" font-size="20">Pub/Sub</text>
+      <text x="349" y="96">PostgreSQL</text>
+      <text x="349" y="126" fill="#79d9ff" font-size="20">persistence</text>
+    </g>
+  </g>
+
+  <g fill="none" stroke-linecap="round">
+    <path d="M63 321L41 309M64 337L31 338M67 354L48 365M912 305L936 292M919 321L946 318" stroke="#df3826" stroke-width="4"/>
+    <path d="M69 556Q204 541 355 554M542 557Q709 568 891 550" stroke="#192e76" stroke-width="2.2"/>
+    <path d="M365 542L376 531L387 541" stroke="#047553" stroke-width="3"/>
+  </g>
+  <text x="500" y="588" fill="#192e76" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="600" letter-spacing="2">BUN · HONO · WEBSOCKETS · END-TO-END ENCRYPTION</text>
+</svg>

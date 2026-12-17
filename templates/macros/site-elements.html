@@ -1,0 +1,113 @@
+{# Shared display markup. Authored body/link handling lives in body-rendering.html. #}
+{% macro skill_icon(name, category=false) %}
+  <svg class="stack__icon{% if category %} stack__icon--category{% endif %}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <use href="{{ get_url(path='images/skills.svg') }}#{{ name }}"></use>
+  </svg>
+{% endmacro skill_icon %}
+
+{% macro skills(page, details) %}
+  <div class="stack" id="skills-stack" role="group" aria-labelledby="skills-title" tabindex="0">
+    {% for group in page.extra.groups %}
+      <article class="stack__card" id="skill-{{ group.id }}" tabindex="-1" data-entry>
+        <h3 class="stack__label">{{ elements::skill_icon(name=group.icon, category=true) }}<span>{{ group.name }}</span></h3>
+        <p class="stack__headline">{{ group.headline }}</p>
+        {% for tier in ["core", "familiar"] %}
+          <div class="stack__tier{% if tier == 'familiar' %} stack__tier--muted{% endif %}">
+            <span class="stack__tier-label">{{ tier }}</span>
+            <ul class="stack__chips">
+              {% for technology in group[tier] %}
+                <li>{{ elements::skill_icon(name=details.icons[technology] | default(value="code")) }}<span>{{ technology | safe }}</span></li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </article>
+    {% endfor %}
+  </div>
+  <div class="stack-controls" role="group" aria-label="Skill categories" hidden>
+    <button type="button" aria-label="Previous skill category" aria-controls="skills-stack">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M20 12H4M11 5l-7 7 7 7"/>
+      </svg>
+    </button>
+    <span class="stack-position" aria-hidden="true"></span>
+    <output class="sr-only" aria-live="polite" aria-atomic="true"></output>
+    <button type="button" aria-label="Next skill category" aria-controls="skills-stack">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M4 12h16M13 5l7 7-7 7"/>
+      </svg>
+    </button>
+  </div>
+{% endmacro skills %}
+
+{% macro stack_link(href, text, dark=false) %}
+  <span class="stack-btn-wrapper{% if dark %} stack-btn-wrapper--dark{% endif %}">
+    <span class="stack-btn__shadow-back" aria-hidden="true"></span>
+    <span class="stack-btn__shadow-mid" aria-hidden="true"></span>
+    <a href="{{ href }}" class="stack-btn{% if dark %} stack-btn--dark{% endif %}">{{ text }}</a>
+  </span>
+{% endmacro stack_link %}
+
+{% macro contact_links(page) %}
+  {% for group in page.extra.groups %}
+    <ul class="contact__links contact__links--{{ group.id }}" aria-label="{{ group.label }}">
+      {% for item in page.extra.contacts | filter(attribute="group", value=group.id) | sort(attribute="order") %}
+        <li>
+          {% if group.id == "main" %}
+            <a class="contact__link" href="{{ item.address }}"{% if item.kind == "email" %} data-cursor="write to me"{% endif %}>
+              <span class="contact__link-label">{{ item.label }}</span>
+              <span class="contact__link-handle">{{ item.handle }}</span>
+              <svg class="contact__link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7M7 7h10v10"/>
+              </svg>
+            </a>
+          {% else %}
+            <a class="contact__secondary-link"
+               href="{{ item.address }}"
+               aria-label="{{ item.label }}: {{ item.handle }}"
+               title="{{ item.handle }}"{% if item.kind == "email" %} data-cursor="write to me"{% endif %}>{{ item.label }}<svg
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7M7 7h10v10"/>
+              </svg></a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+{% endmacro contact_links %}
+
+{% macro social_links(contacts, ids) %}
+  {% for id in ids %}
+    {% for item in contacts | filter(attribute="id", value=id) %}
+      <li><a href="{{ item.address }}"><img src="{{ get_url(path=item.icon) }}" alt=""> {{ item.social_label }}</a></li>
+    {% endfor %}
+  {% endfor %}
+{% endmacro social_links %}
+
+{% macro logo() %}
+  <svg class="nav__logo-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <g class="nav__logo-art">
+      <path class="nav__logo-path nav__logo-path--box" pathLength="1" d="M13 5Q5 4 5 13L4 50Q4 59 13 59L51 58Q59 58 59 50L58 13Q58 5 50 5Z"/>
+      <path class="nav__logo-path nav__logo-path--letters" pathLength="1" d="M17 19L25 30L33 18M25 30L25 43M39 18L39 44M50 20L39 31L51 43"/>
+    </g>
+  </svg>
+{% endmacro logo %}
+
+{% macro arrow(direction="right") %}
+  {% if direction == "down" %}
+    {% set curve = "M12 22C16 2 90 2 82 44" %}
+    {% set head = "M75 36C77 40 79 43 82 46C85 42 88 38 90 36" %}
+  {% elif direction == "external" %}
+    {% set curve = "M12 38C32 44 63 33 90 12" %}
+    {% set head = "M76 12L92 10L90 26" %}
+  {% else %}
+    {% set curve = "M12 34C25 11 62 10 92 24" %}
+    {% set head = "M81 14L94 24L81 33" %}
+  {% endif %}
+  <svg class="hand-arrow hand-arrow--{{ direction }}" viewBox="0 0 110 52" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path class="hand-arrow__ghost" d="{{ curve }}{{ head }}"/>
+    <path class="hand-arrow__curve" pathLength="1" d="{{ curve }}"/>
+    <path class="hand-arrow__head" pathLength="1" d="{{ head }}"/>
+  </svg>
+{% endmacro arrow %}

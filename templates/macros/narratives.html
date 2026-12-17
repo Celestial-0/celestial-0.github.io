@@ -1,0 +1,44 @@
+{% import "macros/body-rendering.html" as body %}
+
+{% macro research(collection, published=false) %}
+  {% for entry in collection.pages %}
+    <article class="research-entry prose" data-entry data-research-id="{{ entry.extra.id }}" id="{{ entry.extra.legacy_id }}-entry">
+      <h3 id="{{ entry.extra.legacy_id }}">{{ entry.title }} <span class="research-entry__subtitle">→ {{ entry.extra.subtitle }}</span></h3>
+      <p><em>{{ entry.extra.period }}</em></p>
+      {{ body::render(entry=entry, prefix=entry.extra.id ~ '-body', overview=true) }}
+      {{ narratives::research_illustration(entry=entry) }}
+      {% if published %}
+        <p><a class="hand-link" href="{{ entry.permalink }}">Read {{ entry.title }} →</a></p>
+      {% endif %}
+    </article>
+  {% endfor %}
+{% endmacro research %}
+
+{% macro research_illustration(entry) %}
+  {% if entry.extra.claim_example %}
+    {% set example = entry.extra.claim_example %}
+    {% include "partials/claim-timeline.html" %}
+  {% endif %}
+{% endmacro research_illustration %}
+
+{% macro experience(collection) %}
+  {% for path in collection.extra.entries %}
+    {% set entry = get_page(path=path) %}
+    <div class="experience-entry prose" role="article" data-entry data-employer="{{ entry.extra.employer }}" id="{{ entry.extra.legacy_id }}-entry">
+      <h3 id="{{ entry.extra.legacy_id }}">{{ entry.title }}</h3>
+      <p><em>{{ entry.extra.period }} · {{ entry.extra.location }}{% if entry.extra.supervisor %} · {{ entry.extra.supervisor }}{% endif %}</em></p>
+      {{ body::render(entry=entry, prefix=entry.extra.id ~ '-body') }}
+    </div>
+  {% endfor %}
+{% endmacro experience %}
+
+{% macro writing(collection) %}
+  {% for path in collection.extra.entries %}
+    {% set entry = get_page(path=path) %}
+    <article class="blog-entry prose" data-entry id="{{ entry.extra.legacy_id }}-entry">
+      <h3 id="{{ entry.extra.legacy_id }}">{{ entry.title }}</h3>
+      <p><em>{{ entry.extra.period }}</em></p>
+      {{ body::render(entry=entry, prefix=entry.extra.id ~ '-body') }}
+    </article>
+  {% endfor %}
+{% endmacro writing %}

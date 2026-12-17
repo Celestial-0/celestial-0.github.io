@@ -2,13 +2,13 @@
 base_url = "https://celestial-0.github.io/"
 
 # Whether to automatically compile all Sass files in the sass directory
-compile_sass = false
+compile_sass = true
 
-# Whether to build a search index to be used later on by a JavaScript library
-build_search_index = true
+# Shared templates emit the consumed local search representation.
+build_search_index = false
 
-title = "Yash Kumar Singh · Software Engineer"
-description = "Portfolio of Yash Kumar Singh, software engineer building backend systems, realtime applications, and AI software."
+# Authored site title and description live in content/_index.md.
 
-[extra]
-# No theme or javascript configurations needed.
+[link_checker]
+# Renderless bodies share homepage targets. The post-build checker validates final anchors.
+internal_level = "warn"

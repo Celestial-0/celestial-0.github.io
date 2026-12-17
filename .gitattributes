@@ -1,0 +1,2 @@
+# Preserve deployed asset bytes on every OS.
+static/** -text

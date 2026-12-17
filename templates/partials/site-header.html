@@ -1,0 +1,20 @@
+{% import "macros/site-elements.html" as elements %}
+
+<header class="header" id="header">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="nav__logo" href="{{ home_target }}#top" aria-label="{{ name }} — home">{{ elements::logo() }}</a>
+    <a class="nav__menu-btn" href="#site-menu" id="navMenuBtn">
+      <span class="nav__menu-text">
+        <span class="nav__text-roller">
+          <span>menu</span><span aria-hidden="true">menu</span>
+        </span>
+      </span>
+      <span class="nav__menu-icon" aria-hidden="true">
+        <span class="nav__icon-roller">
+          <span class="nav__icon-face"><i></i><i></i></span>
+          <span class="nav__icon-face"><i></i><i></i></span>
+        </span>
+      </span>
+    </a>
+  </nav>
+</header>

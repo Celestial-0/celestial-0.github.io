@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760" role="img" aria-labelledby="title desc">
+  <title id="title">TexForge: a LaTeX workspace for a paper about orbits</title>
+  <desc id="desc">The equation in main.tex is typeset beside an elliptical orbit in main.pdf. ForgeAgent proposes changing the heading from Orbits to Orbital period, awaiting the author's decision.</desc>
+  <view id="narrow" viewBox="0 800 640 900"/>
+  <defs>
+    <pattern id="hatch" width="12" height="14" patternUnits="userSpaceOnUse">
+      <path d="M-2 9L6-2M1 16L14-2M9 17L15 9" fill="none" stroke="#192e76" stroke-opacity=".45" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="rules" width="360" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 31H360" stroke="#192e76" stroke-opacity=".15" stroke-width="1.5"/>
+    </pattern>
+    <path id="star" d="M0-14Q1-2 11 0Q2 1 0 14Q-2 2-11 0Q-1-2 0-14Z"/>
+    <path id="tape" d="M0 3L117-3L113 6L119 14L114 23L118 32L2 38L6 29L0 22L5 13Z"/>
+
+    <!-- The selection uses the same advance as the 17-character heading below. -->
+    <g id="editor" stroke="#192e76" stroke-linecap="round" stroke-linejoin="round" fill="none" font-family="Poppins,Arial,sans-serif">
+      <rect x="13" y="16" width="552" height="465" rx="20" fill="url(#hatch)" stroke="none"/>
+      <rect x="6" y="9" width="552" height="465" rx="20" fill="#79d9ff" stroke-width="4"/>
+      <rect width="552" height="465" rx="19" fill="#07142a" stroke-width="5"/>
+      <path d="M0 77V19Q0 0 19 0H533Q552 0 552 19V77Z" fill="#c8f2dc" stroke-width="5"/>
+      <g transform="translate(21 14)" stroke="none">
+        <rect width="50" height="50" rx="10" fill="#192e76"/>
+        <path d="M8 16L13 10H41L36 16H33L20 23L27 16ZM22 26L30 21V35L22 42Z" fill="#fffdf3"/>
+      </g>
+      <text x="85" y="52" fill="#192e76" stroke="none" font-size="39" font-weight="700" letter-spacing="-1.5">TexForge</text>
+      <g stroke-width="3">
+        <circle cx="416" cy="38" r="22" fill="#ffdc83"/>
+        <circle cx="453" cy="38" r="22" fill="#f9bfd6"/>
+        <circle cx="490" cy="38" r="22" fill="#d6c5fd"/>
+      </g>
+      <g fill="#192e76" stroke="none" text-anchor="middle" font-size="23" font-weight="700">
+        <text x="416" y="46">E</text><text x="453" y="46">M</text><text x="490" y="46">P</text>
+      </g>
+      <path d="M3 80H549V156H3Z" stroke="none" fill="#102544"/>
+      <path d="M3 157H549" stroke="#364e71" stroke-width="2"/>
+      <path d="M26 155H220" stroke="#ff946d" stroke-width="5"/>
+      <path d="M32 102H49L58 111V133H32ZM48 102V112H58M39 119H50M39 126H47" stroke="#79d9ff" stroke-width="3"/>
+      <text x="74" y="128" fill="#fffdf3" stroke="none" font-family="Consolas,monospace" font-size="31" font-weight="700">main.tex</text>
+      <g transform="translate(293 94)" stroke="none">
+        <rect width="167" height="48" rx="10" fill="#ff946d"/>
+        <path d="M19 13L37 24L19 35Z" fill="#07142a"/>
+        <text x="47" y="33" fill="#07142a" font-size="27" font-weight="700">Compile</text>
+      </g>
+      <path d="M60 179V414" stroke="#364e71" stroke-width="2"/>
+      <rect x="267" y="180" width="114" height="44" rx="3" fill="#573553" stroke="none"/>
+      <path d="M381 169V224M381 169H406L381 182Z" stroke="#f9a8d4" fill="#f9a8d4" stroke-width="3"/>
+      <g stroke="none" font-family="Consolas,'Courier New',monospace">
+        <g text-anchor="end" font-size="24" fill="#a3b9dd">
+          <text x="45" y="210">12</text><text x="45" y="257">13</text><text x="45" y="304">14</text>
+          <text x="45" y="351">15</text><text x="45" y="398">16</text>
+        </g>
+        <g font-size="34" font-weight="700" fill="#e6f2ff">
+          <text x="77" y="213" textLength="323" lengthAdjust="spacingAndGlyphs"><tspan fill="#f9b6d6">\section*</tspan>{Orbits}</text>
+          <text x="77" y="260"><tspan fill="#f9b6d6">\input</tspan>{diagram}</text>
+          <text x="77" y="307" fill="#79d9ff">\[</text>
+          <text x="107" y="354">T<tspan fill="#ffdc83">^2</tspan> <tspan fill="#a7edcf">\propto</tspan> a<tspan fill="#ffdc83">^3</tspan></text>
+          <text x="77" y="401" fill="#79d9ff">\]</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- The Sun occupies the left focus of the tilted ellipse. -->
+    <g id="orbit">
+      <rect width="330" height="206" rx="3" fill="#102544" stroke="#192e76" stroke-width="3"/>
+      <g fill="#fffdf3" stroke="none">
+        <use href="#star" x="36" y="43"/><use href="#star" transform="translate(290 155) scale(.78)"/>
+        <use href="#star" transform="translate(185 67) scale(.5)" fill="#ffdc83"/>
+        <use href="#star" transform="translate(113 24) scale(.47)" fill="#79d9ff"/>
+        <circle cx="25" cy="88" r="2.5"/><circle cx="76" cy="32" r="2"/><circle cx="149" cy="46" r="2.6"/>
+        <circle cx="118" cy="84" r="2.5"/><circle cx="309" cy="34" r="3"/><circle cx="287" cy="104" r="2.4"/>
+        <circle cx="155" cy="152" r="2.7"/><circle cx="33" cy="177" r="2"/><circle cx="240" cy="182" r="2.5"/>
+      </g>
+      <g transform="translate(165 103) rotate(-18)">
+        <ellipse rx="121" ry="84" fill="none" stroke="#79d9ff" stroke-width="2.7"/>
+        <path d="M-85.56-59.4A121 84 0 0 1 41.38-78.94" fill="none" stroke="#fffdf3" stroke-width="3.7"/>
+        <path d="M-36-87L-19-83L-34-73" fill="none" stroke="#fffdf3" stroke-width="4"/>
+        <path d="M0 0H121" fill="none" stroke="#a7edcf" stroke-width="2.6" stroke-dasharray="4 8"/>
+        <text x="46" y="-9" font-size="31" font-family="Georgia,serif" font-style="italic" fill="#a7edcf" stroke="none">a</text>
+        <circle r="4" fill="#a7edcf" stroke="none"/>
+        <g transform="translate(-87.1 0) scale(.72)">
+          <path d="M0-43V-34M0 34V43M-43 0H-34M34 0H43M-30-30L-24-24M24 24L30 30M-30 30L-24 24M24-24L30-30" stroke="#ffdc83" stroke-width="4"/>
+          <circle r="27" fill="#ff946d" stroke="#ffdc83" stroke-width="3"/>
+          <path d="M-22 13A25.5 25.5 0 0 1 19-17Q14 10-22 13Z" fill="#ffcf62" stroke="none"/>
+          <path d="M-16-5Q-12-15-4-16" stroke="#fffdf3" stroke-width="4" fill="none"/>
+        </g>
+        <g transform="translate(121 0) rotate(26) scale(.93)">
+          <circle r="31" fill="#d6c5fd" stroke="#07142a" stroke-width="4"/>
+          <path d="M-29-5Q5 9 27-12Q15-30-1-29Q-24-25-29-5Z" fill="#a7edcf" stroke="none"/>
+          <path d="M-27 9Q6 20 30-1M-28-7Q0 4 25-14M-18-21Q-5-15 14-24" stroke="#192e76" stroke-width="3.4" fill="none"/>
+          <path d="M-46 3C-61 29 52 21 47-7Q46-13 33-13" fill="none" stroke="#fff1b8" stroke-width="4.5" transform="rotate(-23)"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- A typeset page, with the proposed title still awaiting review. -->
+    <g id="proof" stroke="#192e76" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M14 12H404L409 510L13 515Z" fill="url(#hatch)" stroke="none"/>
+      <path d="M7 10L398-6L405 485L15 505Z" fill="#f9bfd6" stroke-width="4"/>
+      <path d="M7 10L398-6L405 485L15 505Z" fill="url(#hatch)" stroke="none" opacity=".6"/>
+      <path d="M0 0H339L390 51L392 494L0 498Z" fill="#fffdf3" stroke-width="5"/>
+      <path d="M339 0L390 51L336 54Z" fill="#d4e5ff" stroke-width="3.5"/>
+      <path d="M336 54L390 51L387 71L330 62L336 21Z" fill="url(#hatch)" stroke="none"/>
+      <use href="#tape" transform="translate(124 -14) rotate(-3)" fill="#ffcf76" stroke-width="2.8"/>
+      <path d="M30 30H51L63 42V66H30Z" fill="#fb7d73" stroke-width="3"/>
+      <path d="M51 31V43H62M39 52H54M39 58H49" stroke-width="2.4"/>
+      <text x="79" y="58" fill="#192e76" stroke="none" font-family="Consolas,monospace" font-weight="700" font-size="27">main.pdf</text>
+      <path d="M310 32V53M301 44L310 54L319 44M295 55V63H325V55" stroke-width="3.5"/>
+      <path d="M31 83Q167 86 361 82" stroke-width="2" opacity=".52"/>
+      <path d="M98 125L277 121L292 140L102 148Z" fill="#fff1b8" stroke="none"/>
+      <g stroke="none" fill="#192e76" text-anchor="middle" font-family="Georgia,'Times New Roman',serif">
+        <text x="195" y="139" font-size="56" font-weight="700" letter-spacing="-1.7">Orbits</text>
+        <text x="195" y="399" font-size="25" font-style="italic">Fig. 1. Elliptical orbit</text>
+      </g>
+      <path d="M113 150Q186 142 271 148M148 153Q197 149 231 153" stroke="#df3826" stroke-width="3.2"/>
+      <use href="#orbit" x="30" y="163"/>
+      <g font-family="Georgia,'Times New Roman',serif" stroke="none" fill="#192e76">
+        <text x="106" y="466" font-size="59" font-style="italic">T</text><text x="143" y="443" font-size="34">2</text>
+        <text x="230" y="466" font-size="59" font-style="italic">a</text><text x="264" y="443" font-size="34">3</text>
+      </g>
+      <path d="M215 440C201 425 194 468 181 460C168 453 176 431 187 439C196 446 202 462 215 461" stroke-width="4"/>
+      <path d="M311 451L325 464Q338 438 363 419" stroke="#df3826" stroke-width="7"/>
+    </g>
+
+    <!-- A proposed edit, separate from the compiled document. -->
+    <g id="suggestion" stroke="#192e76" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M10 12H369L368 209L11 214Z" fill="url(#hatch)" stroke="none"/>
+      <path d="M0 2L358 0L360 200L2 203Z" fill="#fff1b8"/>
+      <path d="M3 70L355 68L357 197L4 200Z" fill="url(#rules)" stroke="none"/>
+      <path d="M1 69H358" stroke-width="3"/>
+      <g transform="translate(27 19)" stroke-width="3.5">
+        <path d="M5 10V26M27 25V13Q27 5 18 5H16M20 0L15 5L20 10"/>
+        <circle cx="5" cy="5" r="5" fill="#fb7d73"/><circle cx="5" cy="31" r="5" fill="#fb7d73"/>
+        <circle cx="27" cy="31" r="5" fill="#fb7d73"/>
+      </g>
+      <text x="70" y="46" stroke="none" fill="#192e76" font-family="Poppins,Arial,sans-serif" font-size="32" font-weight="700" letter-spacing="-1">ForgeAgent</text>
+      <g stroke-width="2.7">
+        <rect x="254" y="16" width="37" height="37" rx="7" fill="#fdd5e6"/>
+        <rect x="302" y="16" width="37" height="37" rx="7" fill="#a7edcf"/>
+        <path d="M266 28L279 41M266 41L279 28M311 34L318 41L331 27" stroke-width="3.6"/>
+      </g>
+      <path d="M40 73V199" stroke="#df3826" stroke-opacity=".4" stroke-width="1.8"/>
+      <path d="M51 143L329 138L340 151L332 177L48 182Z" stroke="none" fill="#a7edcf"/>
+      <path d="M12 107H28" stroke="#bf3123"/>
+      <path d="M12 159H28M20 151V167" stroke="#047553"/>
+      <g font-family="Consolas,'Courier New',monospace" font-size="32" font-weight="700" stroke="none" fill="#192e76">
+        <text x="58" y="117">Orbits</text>
+        <text x="58" y="170">Orbital period</text>
+      </g>
+      <path d="M52 110L171 102" stroke="#df3826" stroke-width="4.5"/>
+    </g>
+
+    <g id="pencil" stroke="#192e76" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0L48-17H277Q293 0 277 17H48Z" fill="#ffe4cc"/>
+      <path d="M0 0L18-6V6Z" fill="#192e76"/>
+      <path d="M48-17H243V17H48L54 6L48-1L54-9Z" fill="#ffca63"/>
+      <path d="M55-8H228M55 6H228" stroke-width="2.5"/>
+      <path d="M245-17H277Q294-16 294 0T277 17H245Z" fill="#fb7d73"/>
+      <path d="M230-18H256V18H230Z" fill="#c8f2dc"/>
+      <path d="M239-16V16M247-16V16" stroke-width="2.2"/>
+    </g>
+  </defs>
+
+  <!-- Wide: the preview rests on the edge of the editor. -->
+  <use href="#editor" transform="translate(19 100) rotate(-4)"/>
+  <use href="#proof" transform="translate(544 129) rotate(5)"/>
+  <use href="#suggestion" transform="translate(89 514) rotate(2) scale(1.04)"/>
+  <use href="#pencil" transform="translate(574 709) rotate(-6)"/>
+  <g fill="none" stroke="#df3826" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+    <path d="M455 48C521-8 639 11 609 54C585 87 548 17 640 36Q710 49 730 100" stroke-dasharray="7 13"/>
+    <path d="M700 84L732 103L739 70M72 68L44 49M99 58L88 21M121 55L126 34M865 117L883 80M893 129L925 112M56 603L23 601M60 627L34 642"/>
+  </g>
+
+  <!-- The narrow view rearranges the same artwork at a larger reading scale. -->
+  <g transform="translate(0 800)">
+    <use href="#editor" transform="translate(18 59) rotate(-3) scale(.97)"/>
+    <use href="#proof" transform="translate(301 432) rotate(3) scale(.805)"/>
+    <use href="#suggestion" transform="translate(15 465) rotate(2) scale(.72)"/>
+    <use href="#pencil" transform="translate(30 774) rotate(-21) scale(.81)"/>
+    <g fill="none" stroke="#df3826" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+      <path d="M575 204C657 237 613 319 590 283C567 248 642 272 576 414" stroke-dasharray="6 11"/>
+      <path d="M566 388L574 417L603 405M50 37L33 21M78 32L72 8M97 31L104 15M215 813L237 792M228 831L259 823"/>
+    </g>
+  </g>
+</svg>

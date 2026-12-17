@@ -1,0 +1,15 @@
+<dialog class="search-dialog" id="searchModal" aria-labelledby="search-title">
+  <div class="search-header">
+    <h2 id="search-title">Search portfolio</h2>
+    <button class="close-button" type="button" data-close-dialog aria-label="Close search">✕</button>
+  </div>
+  <label class="sr-only" for="searchInput">Search projects, research, and the portfolio</label>
+  <div class="search-field">
+    <input type="search" id="searchInput" role="combobox" aria-autocomplete="list" aria-controls="searchResults" aria-describedby="searchHint" aria-expanded="false" placeholder="Search projects, research, skills…" autocomplete="off" spellcheck="false" autofocus>
+    <button class="search-clear" type="button" aria-label="Clear search" hidden>Clear</button>
+  </div>
+  <p class="search-status" id="searchStatus" role="status"></p>
+  <div class="search-results" id="searchResults" role="listbox" aria-label="Search results" hidden></div>
+  <p class="search-empty" hidden>No matches. Try “backend” or “research”. Clear your search to see suggestions.</p>
+  <p class="search-hint" id="searchHint"><span class="search-hint__navigation">↑ ↓ navigate · enter to open<span class="sr-only"> the selected or first result</span> · </span>esc to close</p>
+</dialog>

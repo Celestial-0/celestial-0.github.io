@@ -1,0 +1,36 @@
+.qualification { background: var(--pink); --section-accent: var(--accent-pink); padding-block: calc(3rem + var(--sheet-radius) / 2); z-index: 3; }
+.background-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 3rem; }
+.background-entry--education { grid-column: 1 / -1; }
+.background-entry--education p { font-size: 1.2rem; max-width: 65ch; }
+.background-entry--education strong { display: block; margin-bottom: .5rem; font-size: 1.4rem; }
+.background-entry--certifications { grid-column: 1 / -1; }
+.background-entry--certifications ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 3rem; }
+.background-entry--certifications li + li { margin-top: 0; }
+.background-entry { font-size: .9rem; }
+@media screen {
+  .qualification { padding-bottom: clamp(2rem, 4vw, 4rem); }
+  .background-entry--education {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28%;
+    column-gap: 2rem;
+  }
+  .background-entry--education::after {
+    content: "";
+    grid-area: 1 / 2 / 3;
+    align-self: center;
+    aspect-ratio: 3 / 2;
+    margin-top: clamp(-3rem, 9rem - 19vw, 0rem);
+    background: url("images/background/study.svg") center / contain no-repeat;
+  }
+}
+@media screen and (max-width: 40rem) {
+  .background-entry--education { display: block; }
+  .background-entry--education::after { display: block; width: min(60%, 13rem); margin: 1.5rem auto 0; }
+}
+@media (max-width: 40rem) {
+  .background-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .background-entry--education p { font-size: .95rem; }
+  .background-entry--education strong { font-size: 1.2rem; }
+  .background-entry--certifications ul { grid-template-columns: minmax(0, 1fr); }
+}
+@media print { .qualification { margin: 0; } }
