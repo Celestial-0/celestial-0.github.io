@@ -21,7 +21,7 @@ stack = "Rust (Axum, Tokio) · Python (gRPC, asyncio) · Next.js 16 · Qdrant ·
 links = [
   { kind = "source", label = "GitHub ↗", url = "https://github.com/Celestial-0/OpenTier" },
   { kind = "docs", label = "Docs ↗", url = "https://celestial-0.github.io/OpenTier" },
-  { kind = "live", label = "Live ↗", url = "https://opentier.yashkumarsingh.me" },
+  { kind = "live", label = "Live ↗", url = "https://opentier.vercel.app" },
 ]
 +++
 
