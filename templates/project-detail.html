@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% import "macros/projects.html" as projects %}
+{% import "macros/site-elements.html" as elements %}
+
+{% block content %}
+  {% set collection = get_section(path=page.ancestors | last) %}
+  <main class="main" id="main">
+    <article class="work section entry-page" id="top" data-project-id="{{ page.extra.id }}" aria-labelledby="entry-title">
+      <div class="container">
+        <nav class="return-links" aria-label="Return navigation">
+          <a href="{{ collection.permalink }}">← All {{ collection.title }}</a>
+          <a href="{{ home_target }}#{{ page.extra.legacy_id }}{% if page.extra.group == 'deprecated' %}-entry{% endif %}">Homepage overview</a>
+        </nav>
+        <div class="entry-page__heading">
+          <div>
+            <h1 class="section__title" id="entry-title">{{ page.title }}</h1>
+            <p class="entry-page__subtitle">{{ page.extra.subtitle }}</p>
+            <p class="entry-page__period">{{ projects::period(entry=page) }}</p>
+          </div>
+          <figure class="entry-page__art">
+            <img src="{{ get_url(path=page.extra.image) }}" alt="{{ page.extra.image_alt }}" width="960" height="640">
+            <figcaption>{{ page.extra.category }}</figcaption>
+          </figure>
+        </div>
+        <div class="entry-page__body prose">
+          {{ projects::narrative(entry=page) }}
+        </div>
+        <div class="published-return">
+          {{ elements::stack_link(href=collection.permalink, text="all projects", dark=true) }}
+          {{ elements::stack_link(href=home_target ~ '#projects', text="back to the portfolio") }}
+        </div>
+      </div>
+    </article>
+  </main>
+{% endblock content %}

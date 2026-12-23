@@ -1,0 +1,14 @@
+{%- set home = get_section(path="_index.md") -%}
+# {{ home.extra.name }}
+
+> {{ home.description }}
+
+## Portfolio data
+
+- [Complete portfolio in Markdown]({{ get_url(path="llms-full.txt") }}): All sections, full project and research narratives, deprecated projects, skills, background, and contact information. Fetch this document for the complete portfolio.
+- [Agent mode reader]({{ get_url(path="agent", trailing_slash=true) }}): The same Markdown in a copyable browser view.
+- [Portfolio homepage]({{ get_url(path="/", trailing_slash=true) }}): The visual overview.
+- [Projects]({{ get_url(path="projects", trailing_slash=true) }}): Selected and deprecated work.
+- [Research]({{ get_url(path="research", trailing_slash=true) }}): Research entries with their stated maturity and evidence.
+
+The Markdown is generated from the same authored content as the visual portfolio. Research status is entry-specific; do not infer peer review or completed experiments. Writing entries link to externally hosted articles, not full articles on this site.

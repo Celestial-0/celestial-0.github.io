@@ -1,0 +1,51 @@
+.home { padding: 0; isolation: isolate; }
+.home::before { --grid-size: 64px; --grid-fade: 160px; content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 64px 64px; background-position: max(1rem, 50% - 484px + var(--grid-size) / 2) 0; opacity: 1; transition: opacity 1s ease .2s; mask-image: linear-gradient(to bottom, transparent max(0px, var(--grid-top, 0px) - var(--grid-fade)), #000 max(var(--grid-top, 0px), var(--grid-fade)), #000 min(var(--grid-bottom, 100%), 100% - var(--grid-fade)), transparent min(100%, var(--grid-bottom, 100%) + var(--grid-fade))), linear-gradient(to right, transparent max(0px, var(--grid-left, 0px) - var(--grid-fade)), #000 max(var(--grid-left, 0px), var(--grid-fade)), #000 min(var(--grid-right, 100%), 100% - var(--grid-fade)), transparent min(100%, var(--grid-right, 100%) + var(--grid-fade))); mask-composite: intersect; }
+.motion-ready .home:not(:has(.hero-revealed))::before { opacity: 0; }
+.home__container { min-height: max(650px, 100svh); padding-top: 7rem; padding-bottom: 4rem; display: flex; align-items: center; }
+.home__data { width: 100%; }
+.home__name { font-size: clamp(2.3rem, 6.97vw, 5.5rem); line-height: 1.2; letter-spacing: -.03em; }
+.home__name-light { display: block; font-weight: 400; font-style: italic; letter-spacing: .035em; }
+.home__name-bold { display: block; font-weight: 600; }
+.home__name-hand { display: block; margin-left: clamp(1rem, 5vw, 4rem); margin-block: .15em; font: 400 clamp(2.7rem, 7.15vw, 5.65rem)/1.2 var(--font-hand); letter-spacing: -.025em; }
+.home__name-hand > span {
+  // Clone the mint stroke on each line. Inline padding gives the wipe room for descenders.
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: .12em;
+  margin-inline: -.12em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 24' preserveAspectRatio='none'%3E%3Cpath fill='%23c8f2dc' d='M4 7C112 3 154 8 274 4S412 5 477 1L480 8 476 19C376 21 294 18 187 21S51 20 2 23L0 17Z'/%3E%3C/svg%3E") center calc(50% + .26em) / 100% .38em no-repeat;
+}
+.home__quote { font-size: clamp(1rem, 1.5vw, 1.2rem); margin-block: 1.75rem 2rem; max-width: 65ch; }
+.quick-links { display: flex; flex-wrap: wrap; gap: 1.25rem; padding-bottom: .6rem; }
+.motion-ready .home__name-hand > span { mask-image: linear-gradient(to right, #000 0 40%, transparent 55%); mask-size: 250% 100%; mask-position: 100% 0; mask-repeat: no-repeat; }
+.motion-ready .hero-revealed .home__name-hand > span { animation: handwritten-wipe 650ms var(--ease-in-out) var(--hero-delay) forwards; }
+.motion-ready.intro-interrupted .home__name-hand > span { mask: none; animation: none; }
+@media (max-width: 60rem) {
+  .home__name { font-size: clamp(2.3rem, 6.8vw, 4.5rem); }
+  .home__name-hand { font-size: clamp(2.7rem, 7.1vw, 4.8rem); }
+}
+@media (max-width: 40rem) {
+  // Keep both actions aligned, with room for their stacked shadows.
+  .quick-links { flex-direction: column; padding-inline-end: .6rem; }
+  .quick-links .stack-btn-wrapper { width: 100%; }
+  .quick-links .stack-btn { width: 100%; }
+}
+@media (max-width: 768px) {
+  // Center below the fixed header, letting short viewports grow with the content.
+  .home__container { min-height: 100svh; padding-block: 5.5rem 1.5rem; }
+  .home__name { font-size: clamp(1.75rem, 9vw, 4rem); }
+  .home__name-hand { font-size: clamp(2.5rem, 13.5vw, 4.75rem); margin-block: .1em; letter-spacing: .005em; }
+  .home__quote { margin-block: clamp(1rem, 3svh, 1.5rem) clamp(1.5rem, 4.5svh, 2.5rem); line-height: 1.5; }
+  .quick-links .stack-btn { min-height: 3rem; font-size: 1rem; }
+}
+@media (max-width: 480px) {
+  .home::before { --grid-fade: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready .home__name-hand > span { mask-image: none; }
+  .motion-ready .home::before { opacity: 1; }
+}
+@media print {
+  .home__container { min-height: auto; padding-block: 2rem; }
+  .motion-ready .home__name-hand > span { mask: none; }
+}

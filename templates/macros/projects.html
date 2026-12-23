@@ -1,0 +1,74 @@
+{% import "macros/body-rendering.html" as body %}
+{% import "macros/site-elements.html" as elements %}
+
+{% macro period(entry) %}{{ entry.extra.period }}{% if entry.extra.status %} · {{ entry.extra.status }}{% endif %}{% endmacro period %}
+
+{% macro full_title(entry) %}{% if entry.extra.number %}{{ entry.extra.number }}. {% endif %}{{ entry.title }} → {{ entry.extra.subtitle }}{% endmacro full_title %}
+
+{% macro narrative(entry, overview=false) %}
+  {# Keep authored anchors clear of shared-layout IDs on every presentation. #}
+  {{ body::render(entry=entry, prefix=entry.extra.id ~ '-body', overview=overview) }}
+  <ul class="project-facts">
+    <li><strong>Stack:</strong> {{ entry.extra.stack }}</li>
+    {% if entry.extra.links %}
+    <li><strong>Links:</strong> {% for link in entry.extra.links -%}
+      <a href="{{ link.url }}">{{ link.label }}</a>{% if not loop.last %} {% endif %}
+    {%- endfor %}</li>
+    {% endif %}
+  </ul>
+{% endmacro narrative %}
+
+{% macro cards(collection, limit=0) %}
+  {% set entries = collection.pages | filter(attribute="extra.group", value="selected") %}
+  {% if limit %}
+    {% for entry in entries | slice(start=limit) %}
+      <span class="anchor-alias" id="{{ entry.extra.legacy_id }}" aria-hidden="true"></span>
+    {% endfor %}
+    {% set entries = entries | slice(end=limit) %}
+  {% endif %}
+  {% for entry in entries %}
+    <article class="project-card" data-project-card data-project-id="{{ entry.extra.id }}" id="{{ entry.extra.legacy_id }}">
+      <a class="project-card__thumbnail project-card__link" href="{{ entry.permalink }}" data-cursor="view project" aria-label="View {{ entry.title }} project details">
+        <span class="project-card__tag">{{ entry.extra.category }}</span>
+        <span class="project-card__img">
+          <img src="{{ get_url(path=entry.extra.image) }}" alt="{{ entry.extra.image_alt }}" width="960" height="640" loading="lazy">
+        </span>
+      </a>
+      <div class="project-card__caption">
+        <span class="project-card__number">{{ entry.extra.card_number }}</span>
+        <h3><a class="project-card__link" href="{{ entry.permalink }}">{{ entry.title }}</a></h3>
+      </div>
+      <p class="project-card__subtitle">{{ entry.extra.subtitle }}</p>
+      <p class="project-card__date">{{ projects::period(entry=entry) }}</p>
+      <div class="project-card__details prose">
+        <h4>
+          {% if entry.extra.links %}
+          {%- for link in entry.extra.links | filter(attribute="kind", value=entry.extra.primary_link) -%}
+            <a href="{{ link.url }}">{{ projects::full_title(entry=entry) }}</a>
+          {%- endfor -%}
+          {% else %}
+            {{ projects::full_title(entry=entry) }}
+          {% endif %}
+        </h4>
+        <p><em>{{ projects::period(entry=entry) }}</em></p>
+        {{ projects::narrative(entry=entry, overview=true) }}
+      </div>
+      <a class="project-card__open project-card__link hand-link" href="{{ entry.permalink }}">view project {{ elements::arrow() }}</a>
+    </article>
+  {% endfor %}
+{% endmacro cards %}
+
+{% macro deprecated(collection) %}
+  {% for entry in collection.pages | filter(attribute="extra.group", value="deprecated") %}
+    <article class="deprecated-entry" data-entry data-project-id="{{ entry.extra.id }}" id="{{ entry.extra.legacy_id }}-entry">
+      <a href="{{ entry.permalink }}" aria-label="View {{ entry.title }} project details">
+        <img class="deprecated-entry__image" src="{{ get_url(path=entry.extra.image) }}" alt="{{ entry.extra.image_alt }}" width="960" height="640" loading="lazy">
+      </a>
+      <div class="prose">
+        <h3 id="{{ entry.extra.legacy_id }}"><a href="{{ entry.permalink }}">{{ projects::full_title(entry=entry) }}</a></h3>
+        <p><em>{{ projects::period(entry=entry) }}</em></p>
+        {{ projects::narrative(entry=entry, overview=true) }}
+      </div>
+    </article>
+  {% endfor %}
+{% endmacro deprecated %}

@@ -1,0 +1,34 @@
+{% import "macros/body-rendering.html" as body %}
+{% import "macros/site-elements.html" as elements %}
+
+<footer class="contact section" id="contact" aria-labelledby="contact-title">
+  <div class="contact__inner container">
+    <div class="contact__layout">
+      <div class="contact__header">
+        <span class="contact__eyebrow">{{ contact.extra.eyebrow }}</span>
+        <h2 class="contact__signature" id="contact-title" aria-label="{{ contact.title }} {{ name }}">
+          {{ contact.extra.signature }}<span class="contact__dot">.</span>
+          <svg class="contact__flourish" viewBox="0 0 240 16" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path pathLength="1" d="M3 13C67 4 175 0 237 8"/>
+          </svg>
+        </h2>
+        <p class="contact__tagline">{{ contact.extra.tagline }}</p>
+        <div class="contact__lead">
+          {{ body::render(entry=contact, prefix="contact-body") }}
+        </div>
+      </div>
+      <nav class="contact__body" aria-labelledby="contact-links-title">
+        <h3 class="contact__links-title" id="contact-links-title">{{ contact.extra.links_heading }}</h3>
+        {{ elements::contact_links(page=contact) }}
+      </nav>
+    </div>
+    <div class="contact__bottom">
+      <span>© {{ now() | date(format="%Y") }}</span>
+      <a class="back-to-top" href="#top" data-cursor="beam me up">Back to top <svg
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M12 19V5M5 12l7-7 7 7"/>
+        </svg></a>
+    </div>
+  </div>
+</footer>

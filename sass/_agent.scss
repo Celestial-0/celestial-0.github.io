@@ -1,0 +1,26 @@
+/* A source reader, using the portfolio's existing paper, ink, and controls. */
+.nav__actions { display: flex; align-items: center; gap: clamp(.75rem, 3vw, 2rem); }
+.nav__mode { display: grid; place-items: center; flex-shrink: 0; width: 3rem; height: 3rem; color: var(--header-fg); }
+.nav__mode-svg { display: block; width: 2.5rem; height: 2.5rem; }
+.nav__mode-art { transform-box: fill-box; transform-origin: center; }
+.nav__mode-outline { fill: transparent; transition: fill .2s ease; }
+.nav__mode:is(:hover, :focus-visible) .nav__mode-outline { fill: color-mix(in srgb, currentColor 10%, transparent); }
+.nav__mode:hover .nav__mode-art { animation: logo-wiggle .6s ease; }
+@media (max-width: 40rem) {
+  .nav__mode { width: 2.75rem; height: 2.75rem; }
+  .nav__mode-svg { width: 2.25rem; height: 2.25rem; }
+}
+.agent-reader { --section-accent: var(--accent-green); }
+.agent-reader__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.agent-reader__actions :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; }
+.agent-reader__actions a { text-decoration: underline; text-underline-offset: .3em; }
+.agent-reader__actions a:is(:hover, :focus-visible) { color: var(--section-accent); text-decoration-thickness: 2px; }
+.agent-reader__actions button { padding: .65rem 1rem; border: 1px solid var(--ink); background: var(--mint); font-weight: 500; }
+.agent-reader__actions button:is(:hover, :focus-visible) { background: var(--yellow); }
+.agent-reader__actions button:disabled { cursor: wait; opacity: .65; }
+.agent-reader__status { min-height: 1.7em; margin-top: .75rem; font-size: .8125rem; }
+.agent-reader__markdown { margin: 1.25rem 0 0; padding-top: 2rem; border-top: 1px solid var(--line); font: .875rem/1.8 ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+@media print {
+  .agent-reader__actions, .agent-reader__status { display: none; }
+  .agent-reader__markdown { font-size: .75rem; }
+}

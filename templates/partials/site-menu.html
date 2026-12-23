@@ -1,0 +1,34 @@
+{# Published pages share their collection's homepage destination. #}
+{% set menu_fragment = "" %}
+{% if page is defined %}
+  {% set menu_collection = get_section(path=page.ancestors | last) %}
+  {% set menu_fragment = menu_collection.extra.homepage_fragment | default(value="") %}
+{% elif not is_home %}
+  {% set menu_fragment = section.extra.homepage_fragment %}
+{% endif %}
+<!-- Also a usable inline sitemap when JavaScript is unavailable. -->
+<dialog class="nav-overlay" id="site-menu" aria-labelledby="menu-title">
+  <div class="nav-overlay__header">
+    <h2 id="menu-title">{{ name }}</h2>
+    <button class="close-button" type="button" data-close-dialog aria-label="Close menu" hidden>✕</button>
+  </div>
+  <nav class="nav-overlay__menu" aria-label="All sections">
+    {% for item in home.extra.navigation %}
+      <a href="{{ home_target }}#{{ item.id }}"{% if item.id == menu_fragment %} aria-current="location"{% endif %}><span class="nav-overlay__number" aria-hidden="true"></span>{{ item.label }}</a>
+    {% endfor %}
+  </nav>
+  <div class="nav-overlay__footer">
+    {% for id in home.extra.menu_social_ids %}
+      {% for item in contact.extra.contacts | filter(attribute="id", value=id) %}
+        <a href="{{ item.address }}">{{ item.label }} ↗</a>
+      {% endfor %}
+    {% endfor %}
+    <button class="search-link" id="searchToggle" type="button" aria-haspopup="dialog" aria-controls="searchModal" aria-keyshortcuts="Control+k Meta+k" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <circle cx="10" cy="10" r="6.5"/>
+        <path d="M15 15L21 21"/>
+      </svg>
+      search <kbd>Ctrl K</kbd>
+    </button>
+  </div>
+</dialog>

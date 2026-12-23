@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="300" viewBox="0 0 540 300" role="img" aria-labelledby="title desc">
+  <title id="title">A memory chip with a network of connected nodes</title>
+  <desc id="desc">Gold pins join circuit traces to an indigo chip. A red node links five smaller nodes on its surface.</desc>
+  <defs>
+    <pattern id="hatch" width="9" height="10" patternUnits="userSpaceOnUse">
+      <path d="M-2 7L4-1M1 11L10-1M7 12L11 6" fill="none" stroke="#192e76" stroke-width="1.4" stroke-opacity=".48"/>
+    </pattern>
+    <path id="spark" d="M0-14Q2-2 12 0Q2 2 0 14Q-2 2-12 0Q-2-2 0-14Z"/>
+    <!-- The same bent contact viewed from the two front edges. -->
+    <g id="lead" stroke-width="3">
+      <path d="M0 0L-17 5L-22 12V32L-34 36V42L-17 37L-13 30V13L0 9Z" fill="#ff946d"/>
+      <path d="M0 0L-17 5L-22 12V32L-34 36L-22 48L-7 44L-5 40V22L0 16L12 12Z" fill="#ffdc83"/>
+      <path d="M-34 36L-22 48V54L-34 42Z" fill="#fffdf3"/>
+      <path d="M-22 48L-7 44L-5 40V22L0 16L12 12V19L2 23V41L-3 49L-22 54Z" fill="#e8a249"/>
+      <path d="M-17 5L-5 17M-22 12L-6 27M-22 32L-9 44" fill="none" stroke-width="2"/>
+      <path d="M-17 21V31M-10 7L-2 5" stroke="#fffdf3" stroke-width="3.3"/>
+    </g>
+    <g id="far-pin" stroke-width="3.2">
+      <path d="M0 0L-10-10L-23-6V4L-16 10Z" fill="#ffca63"/>
+      <path d="M-23-6L-16 1L-3-3" fill="none" stroke-width="2"/>
+    </g>
+    <g id="node" stroke="#07142a" stroke-width="3.8">
+      <ellipse cy="4" rx="13" ry="10" fill="#667bc6"/>
+      <ellipse rx="13" ry="10"/>
+    </g>
+  </defs>
+
+  <g stroke="#192e76" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4">
+    <!-- Copper traces radiate from the package, leaving the page visible between them. -->
+    <g stroke-width="4.5">
+      <path d="M173 115L127 72H81L64 55M160 145L120 111H37M174 203L111 204L86 229H51"/>
+      <path d="M399 112L428 83H486L500 69M416 145L441 124H521M360 222L405 251H459"/>
+      <path d="M192 234L161 262H110M317 241L340 271H392"/>
+      <path d="M160 176L126 154H97L80 171H19M404 175L448 174L473 199H515" stroke="#df3826"/>
+      <g fill="#fffdf3">
+        <circle cx="37" cy="111" r="8"/><circle cx="51" cy="229" r="8"/>
+        <circle cx="500" cy="69" r="8"/><circle cx="392" cy="271" r="8"/>
+        <circle cx="515" cy="199" r="8" stroke="#df3826"/>
+      </g>
+      <g fill="#192e76" stroke="none">
+        <circle cx="64" cy="55" r="8"/><circle cx="110" cy="262" r="7"/>
+        <circle cx="521" cy="124" r="7"/><circle cx="459" cy="251" r="8"/>
+        <circle cx="120" cy="111" r="5"/><circle cx="428" cy="83" r="5"/>
+        <circle cx="19" cy="171" r="9" fill="#df3826"/><circle cx="448" cy="174" r="5" fill="#df3826"/>
+      </g>
+    </g>
+    <path d="M100 162L313 99L461 196L222 279Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M150 185L310 121L430 190L219 258Z" fill="#192e76" opacity=".18" stroke="none"/>
+    <path d="M118 191L188 258M253 275L324 254M367 229L407 217" stroke-width="2"/>
+
+    <g transform="translate(151 87)">
+      <use href="#far-pin"/><use href="#far-pin" x="37" y="-11"/><use href="#far-pin" x="74" y="-22"/>
+      <use href="#far-pin" x="111" y="-33"/><use href="#far-pin" x="148" y="-44"/>
+    </g>
+    <g transform="translate(329 54) scale(-1 1) skewY(-25)">
+      <use href="#far-pin"/><use href="#far-pin" x="-20" y="10"/><use href="#far-pin" x="-40" y="20"/>
+      <use href="#far-pin" x="-60" y="30"/><use href="#far-pin" x="-80" y="40"/>
+    </g>
+
+    <!-- A lavender ceramic body with a chamfered corner and a recessed die. -->
+    <path d="M116 97L224 201L424 141V175Q424 180 418 182L229 239Q223 241 218 236L120 143Q116 139 116 133Z" fill="#5868ba" stroke-width="5"/>
+    <path d="M224 201V239L420 181Q424 179 424 174V141Z" fill="#9c94ea"/>
+    <path d="M117 108L224 211L423 152V173Q422 179 415 181L224 239L117 137Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M118 109L224 211L423 152" stroke-width="3"/>
+    <path d="M119 102Q113 96 124 93L309 38Q316 36 322 42L421 136Q427 141 417 144L230 200Q224 202 218 197Z" fill="#d6c5fd" stroke-width="5"/>
+    <path d="M119 100L218 197Q224 201 230 200L418 144L402 134L226 181Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M135 94L308 43M322 50L404 130" stroke="#fffdf3" stroke-width="3"/>
+    <path d="M150 99L305 52L390 134L235 181Z" fill="#79d9ff"/>
+    <path d="M156 104L305 60L382 133L235 176Z" fill="#102544" stroke="#07142a" stroke-width="3"/>
+    <ellipse cx="222" cy="186" rx="6" ry="4" fill="#fffdf3" stroke-width="2.5"/>
+
+    <!-- Network printed on the die. -->
+    <path d="M201 104L252 84L316 83L341 117L255 150L201 104L270 117L316 83M252 84L270 117L341 117M270 117L255 150" stroke="#d6e8fc" stroke-width="4.5"/>
+    <use href="#node" x="201" y="104" fill="#ffdc83"/>
+    <use href="#node" x="252" y="84" fill="#a7edcf"/>
+    <use href="#node" x="316" y="83" fill="#f9bfd6"/>
+    <use href="#node" x="341" y="117" fill="#79d9ff"/>
+    <use href="#node" x="255" y="150" fill="#d6c5fd"/>
+    <ellipse cx="270" cy="120" rx="24" ry="18" fill="#ae3029" stroke="#07142a"/>
+    <ellipse cx="270" cy="115" rx="23" ry="17" fill="#df3826" stroke="#fffdf3" stroke-width="3"/>
+    <use href="#spark" transform="translate(270 115) scale(1 .81)" fill="#fffdf3" stroke="none"/>
+
+    <g transform="translate(126 121)">
+      <use href="#lead"/><use href="#lead" x="20" y="19"/><use href="#lead" x="40" y="38"/>
+      <use href="#lead" x="60" y="57"/><use href="#lead" x="80" y="76"/>
+    </g>
+    <g transform="translate(410 158) scale(-1 1) skewY(17)">
+      <use href="#lead"/><use href="#lead" x="36"/><use href="#lead" x="72"/>
+      <use href="#lead" x="108"/><use href="#lead" x="144"/>
+    </g>
+    <g stroke="#df3826" stroke-width="4.5">
+      <path d="M463 59C466 19 395 7 402 34C409 61 443 7 381 20Q362 24 352 40" stroke-dasharray="5 9"/>
+      <path d="M351 20L349 44L373 40M139 45L119 28M162 34L152 10M183 30L186 14"/>
+    </g>
+    <use href="#spark" x="67" y="139" fill="#a7edcf" stroke-width="3"/>
+    <use href="#spark" x="486" y="159" fill="#79d9ff" stroke-width="3"/>
+  </g>
+</svg>

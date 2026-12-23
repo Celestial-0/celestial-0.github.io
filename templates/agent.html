@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% import "macros/agent-markdown.html" as agent %}
+
+{% block content %}
+  <main class="main" id="main">
+    <section class="agent-reader section published-collection" aria-labelledby="agent-title">
+      <div class="container">
+        <h1 class="section__title" id="agent-title">agent <em>mode</em></h1>
+        <p class="section__intro">The complete portfolio in Markdown. Full details, the same sources, no visual clutter.</p>
+        <div class="agent-reader__actions" aria-label="Markdown actions">
+          <button type="button" id="agent-copy" hidden>Copy Markdown</button>
+          <a href="{{ get_url(path='llms-full.txt') }}">View raw Markdown</a>
+          <a href="{{ get_url(path='llms-full.txt') }}" download="yash-kumar-singh.md">Download .md</a>
+        </div>
+        <p class="agent-reader__status" id="agent-copy-status" role="status"></p>
+        <pre class="agent-reader__markdown" id="agent-markdown" tabindex="0" role="region" aria-label="Complete portfolio in Markdown">{% include "partials/agent-document.md" %}</pre>
+      </div>
+    </section>
+  </main>
+{% endblock content %}

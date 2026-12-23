@@ -1,0 +1,188 @@
+/* Orchestration component; treatment studied from nauqh/nauqh.github.io's agents section.
+   Uses this portfolio's existing palette, type, spacing, and motion defaults. */
+.orchestration {
+  --section-accent: var(--accent-blue);
+  background-color: var(--lilac);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent-blue) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent-blue) 8%, transparent) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+}
+.orchestration__map {
+  position: absolute;
+  top: 18rem;
+  left: max(1rem, calc((100% - var(--container)) / 2 - 12rem));
+  width: 9rem;
+  height: auto;
+  color: var(--section-accent);
+  opacity: .35;
+  pointer-events: none;
+}
+.orchestration__note { color: var(--section-accent); }
+.orchestration__lead {
+  max-width: 46rem;
+  color: var(--ink);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.orchestration__flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 3rem 0;
+  padding: 0;
+  list-style: none;
+}
+.orchestration__step {
+  position: relative;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  background: var(--paper);
+}
+.orchestration__step + .orchestration__step::before {
+  content: "";
+  position: absolute;
+  top: 2.4rem;
+  left: calc(-1.5rem - 2px);
+  width: 1.5rem;
+  border-top: 2px solid var(--ink);
+}
+.orchestration__number {
+  color: var(--section-accent);
+  font: 400 1.5rem/1.5 var(--font-hand);
+}
+.orchestration__step h3 {
+  margin: .25rem 0 .5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.orchestration__step-copy {
+  font-size: .875rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.orchestration__foot { display: grid; gap: 2rem; }
+.orchestration__label {
+  margin-bottom: 1rem;
+  font: 400 1.15rem/1.4 var(--font-hand);
+}
+.orchestration__tools {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.orchestration__tools li { min-width: 0; }
+.orchestration__tool {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  min-height: 44px;
+  padding-block: .25rem;
+}
+.orchestration__tool img {
+  flex: 0 0 1.75rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  object-fit: contain;
+}
+.orchestration__tool-copy { min-width: 0; }
+.orchestration__tool-heading { display: flex; align-items: baseline; gap: .35rem; }
+.orchestration__tool-name {
+  display: block;
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: .25em;
+  transition: text-decoration-color .2s ease;
+}
+.orchestration__link-arrow { color: var(--section-accent); font-size: 1rem; line-height: 1; }
+.orchestration__tool-description {
+  display: block;
+  margin-top: .4rem;
+  font-size: .813rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.orchestration__tool:is(:focus-visible, :active) .orchestration__tool-name {
+  text-decoration-color: var(--section-accent);
+}
+.orchestration__tool:active .orchestration__tool-name,
+.orchestration__skills-copy a:active { color: var(--section-accent); }
+@media (hover: hover) and (pointer: fine) {
+  .orchestration__tool:hover .orchestration__tool-name { text-decoration-color: var(--section-accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .orchestration__link-arrow { transition: transform .18s var(--ease-out); }
+    .orchestration__tool:hover .orchestration__link-arrow { transform: translate(3px, -3px); }
+    .orchestration__tool:active .orchestration__link-arrow { transform: none; }
+  }
+}
+.orchestration__skills {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 2rem;
+  padding-top: 1rem;
+}
+.orchestration__skills-heading h3 { font-size: 1.4rem; font-weight: 600; }
+.orchestration__status {
+  margin-top: .35rem;
+  color: var(--section-accent);
+  font: 400 1rem/1.5 var(--font-hand);
+}
+.orchestration__skills-copy { max-width: 68ch; font-size: .875rem; }
+.orchestration__skills-copy p:has(> a + a) { margin-top: .625rem; text-wrap: balance; }
+.orchestration__skills-copy p:has(> a + a) a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  font-weight: 500;
+}
+.orchestration .prose a:focus-visible { outline-offset: 3px; }
+
+@media (max-width: 82.5rem) {
+  .orchestration__map { display: none; }
+}
+@media (max-width: 968px) {
+  .orchestration__flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .orchestration__step + .orchestration__step::before { display: none; }
+  .orchestration__tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 42rem) {
+  .orchestration__tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
+  .orchestration__skills { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
+@media (max-width: 560px) {
+  .orchestration__flow { grid-template-columns: minmax(0, 1fr); margin-block: 2rem; }
+  .orchestration__tools { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .orchestration__tool { padding-block: .875rem; gap: .875rem; }
+  .orchestration__tool-copy { flex: 1; }
+  .orchestration__tool-heading { justify-content: space-between; }
+  .orchestration__tool-description { margin-top: .15rem; font-size: .875rem; }
+  .orchestration__link-arrow { font-size: 1.125rem; }
+}
+@media (max-width: 21rem) {
+  .orchestration__skills-copy p:has(> a + a) { font-size: .8125rem; letter-spacing: -.01em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orchestration__tool-name { transition: none; }
+}
+@media print {
+  .orchestration { background: var(--paper); }
+  .orchestration__note, .orchestration__map { display: none; }
+  .orchestration__flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .orchestration__step { box-shadow: none; break-inside: avoid; }
+  .orchestration__step + .orchestration__step::before { display: none; }
+  .orchestration__tool-name { text-decoration-color: currentColor; }
+}

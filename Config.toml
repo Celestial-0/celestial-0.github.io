@@ -1,0 +1,22 @@
+# The URL the site will be built for
+base_url = "https://celestial-0.github.io/"
+
+# Whether to automatically compile all Sass files in the sass directory
+compile_sass = true
+
+# Shared templates emit the consumed local search representation.
+build_search_index = false
+
+# Custom feed templates emit Markdown in the same build as the HTML portfolio.
+generate_feeds = true
+feed_filenames = ["llms.txt", "llms-full.txt"]
+
+# Authored site title and description live in content/_index.md.
+
+# Version
+[extra]
+version = "0.1.0"
+
+[link_checker]
+# Renderless bodies share homepage targets. The post-build checker validates final anchors.
+internal_level = "warn"

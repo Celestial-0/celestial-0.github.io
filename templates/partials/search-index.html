@@ -1,0 +1,73 @@
+{% import "macros/search-records.html" as search %}
+
+{# One static representation on every shared route; no runtime fetch or DOM field extraction. #}
+{% set search_home = get_url(path="/", trailing_slash=true) %}
+<script type="application/json" id="portfolio-search-data">[
+{% for path in ["projects/_index.md", "research/_index.md"] %}
+  {% set collection = get_section(path=path) %}
+  {{ search::record(title=collection.title, url=collection.permalink, section="Collection", text=collection.extra.heading ~ " " ~ collection.extra.heading_emphasis ~ " " ~ collection.extra.intro) }}
+  {% for entry in collection.pages %}
+    {% set_global text = entry.title ~ " " ~ entry.description ~ " " ~ entry.extra.subtitle ~ " " ~ entry.extra.period ~ " " ~ entry.extra.status ~ " " ~ entry.content %}
+    {% if path == "projects/_index.md" %}
+      {% set_global text = text ~ " " ~ entry.extra.group ~ " " ~ entry.extra.stack %}
+      {% for link in entry.extra.links %}
+        {% set_global text = text ~ " " ~ link.label %}
+      {% endfor %}
+    {% elif entry.extra.claim_example %}
+      {% set example = entry.extra.claim_example %}
+      {% set_global text = text ~ " " ~ example.question ~ " " ~ example.description %}
+      {% for memory in example.memories %}
+        {% set_global text = text ~ " " ~ memory.quote ~ " " ~ memory.source ~ " " ~ memory.validity %}
+      {% endfor %}
+    {% endif %}
+    {{ search::record(title=entry.title, url=entry.permalink, section=collection.title, text=text) }}
+  {% endfor %}
+{% endfor %}
+{% for path in ["experience/_index.md", "writing/_index.md"] %}
+  {% set collection = get_section(path=path) %}
+  {% set fragment = "experience" %}
+  {% if path == "writing/_index.md" %}
+    {% set fragment = "blogs" %}
+  {% endif %}
+  {{ search::record(title=collection.title, url=search_home ~ "#" ~ fragment, section="Section", text=collection.extra.heading ~ " " ~ collection.extra.heading_emphasis) }}
+  {% for entry_path in collection.extra.entries %}
+    {% set entry = get_page(path=entry_path) %}
+    {% set text = entry.title ~ " " ~ entry.extra.period ~ " " ~ entry.content %}
+    {% if fragment == "experience" %}
+      {% set text = text ~ " " ~ entry.extra.role ~ " " ~ entry.extra.employer ~ " " ~ entry.extra.location ~ " " ~ entry.extra.supervisor %}
+    {% endif %}
+    {{ search::record(title=entry.title, url=search_home ~ "#" ~ entry.extra.legacy_id ~ "-entry", section=collection.title, text=text) }}
+  {% endfor %}
+{% endfor %}
+{% set about = get_page(path="about.md") %}
+{{ search::record(title=about.title, url=search_home ~ "#about", section="Section", text=about.extra.role ~ " " ~ about.extra.location ~ " " ~ about.content) }}
+{% set products = get_page(path="products.md") %}
+{{ search::record(title=products.title, url=search_home ~ "#texforge", section="Now building", text=products.title ~ " " ~ products.extra.status ~ " " ~ products.extra.stack ~ " " ~ products.content) }}
+{% set skills = get_page(path="skills.md") %}
+{{ search::record(title=skills.title, url=search_home ~ "#skills", section="Section", text=skills.extra.heading ~ " " ~ skills.extra.heading_emphasis) }}
+{% for group in skills.extra.groups %}
+  {% set core = group.core | join(sep=" ") %}
+  {% set familiar = group.familiar | join(sep=" ") %}
+  {{ search::record(title=group.name, url=search_home ~ "#skill-" ~ group.id, section=skills.title, text=group.name ~ " " ~ group.headline ~ " core " ~ core ~ " familiar " ~ familiar) }}
+{% endfor %}
+{% set background = get_page(path="background.md") %}
+{{ search::record(title=background.title, url=search_home ~ "#background", section="Section", text=background.extra.heading ~ " " ~ background.extra.heading_emphasis) }}
+{% for group in background.extra.groups %}
+  {{ search::record(title=group.title, url=search_home ~ "#" ~ group.id ~ "-entry", section=background.title, text=group.body | markdown) }}
+{% endfor %}
+{% set orchestration = get_page(path="orchestration.md") %}
+{{ search::record(title=orchestration.title, url=search_home ~ "#orchestration", section="Section", text=orchestration.content) }}
+{% for rule in orchestration.extra.rules %}
+  {{ search::record(title=rule.title, url=search_home ~ "#agent-rule-" ~ rule.id, section=orchestration.title, text=rule.body | markdown) }}
+{% endfor %}
+{% for tool in orchestration.extra.tools %}
+  {{ search::record(title=tool.title, url=search_home ~ "#agent-tool-" ~ tool.id, section=orchestration.title, text=tool.description) }}
+{% endfor %}
+{{ search::record(title=orchestration.extra.cstacked_title, url=search_home ~ "#cstacked", section=orchestration.title, text=orchestration.extra.status ~ " " ~ orchestration.extra.cstacked_body | markdown) }}
+{% set_global contact_text = contact.content %}
+{% for item in contact.extra.contacts %}
+  {% set_global contact_text = contact_text ~ " " ~ item.label ~ " " ~ item.address ~ " " ~ item.handle %}
+{% endfor %}
+{{ search::record(title=contact.title, url=search_home ~ "#contact", section="Section", text=contact_text) }}
+{"title": {{ search::json(value=home.title) }}, "url": {{ search::json(value=search_home) }}, "section": "Home", "text": {{ search::json(value=home.description) }}}
+]</script>

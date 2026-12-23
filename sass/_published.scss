@@ -1,0 +1,31 @@
+/* Collection/detail reading geometry reuses section surfaces and controls. */
+.published-page .main { min-height: 100svh; }
+.published-page .section__title em { font-style: italic; color: var(--section-accent, var(--accent-green)); letter-spacing: .03em; }
+.published-collection, .entry-page { padding-top: 7.5rem; }
+.published-collection .section__intro { font-size: 1.125rem; font-weight: 500; line-height: 1.5; text-wrap: balance; }
+.return-links { display: flex; flex-wrap: wrap; gap: .25rem 2rem; margin-bottom: 2.25rem; font-size: .9375rem; }
+.return-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.return-links a:is(:hover, :focus-visible, :active) { color: var(--section-accent); text-decoration-thickness: 2px; }
+.entry-page__heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; margin-bottom: 4rem; }
+.entry-page .section__title { margin-bottom: .75rem; text-wrap: balance; }
+.entry-page__subtitle { max-width: 48ch; font-size: clamp(1.25rem, 3vw, 1.65rem); line-height: 1.45; text-wrap: balance; }
+.entry-page__period { margin-top: 1rem; color: color-mix(in srgb, var(--text) 75%, var(--section-accent)); font-size: .9375rem; }
+.entry-page__period + .entry-page__body { margin-top: 2rem; }
+.entry-page__art { border: 1px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+.entry-page__art img { width: 100%; }
+.entry-page__art figcaption { padding: .6rem 1rem; background: var(--paper); border-top: 1px solid var(--ink); font-family: var(--font-hand); }
+.entry-page__body { max-width: 68ch; font-size: 1rem; }
+.entry-page__body :is(h2, h3, h4) { margin-top: 2.5rem; margin-bottom: 1rem; }
+.project-facts { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.project-facts a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; max-width: 100%; }
+.project-facts a:not(:last-child) { margin-inline-end: .75rem; }
+.published-return { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; margin-top: 4rem; }
+@media (min-width: 768px) {
+  .entry-page__heading .section__title { font-size: clamp(2.2rem, 6.5vw, 4rem); }
+}
+@media (max-width: 767px) {
+  .published-collection, .entry-page { padding-top: 5.5rem; }
+  .return-links { margin-bottom: 1.25rem; column-gap: 1rem; font-size: .875rem; }
+  .entry-page__heading { grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-bottom: 3rem; }
+  .published-return { margin-top: 2.5rem; }
+}

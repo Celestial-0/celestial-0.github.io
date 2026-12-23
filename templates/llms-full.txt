@@ -1,0 +1,2 @@
+{%- import "macros/agent-markdown.html" as agent -%}
+{%- include "partials/agent-document.md" -%}

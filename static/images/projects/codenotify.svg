@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+  <title id="title">CodeNotify — competitive programming alerts</title>
+  <desc id="desc">A ring-bound schedule for Codeforces, LeetCode, CodeChef, and AtCoder leads to a NestJS API status panel and a ringing bell in an open envelope. Cron polling powers alerts by email, Telegram, and Discord.</desc>
+  <defs>
+    <pattern id="rules" width="960" height="30" patternUnits="userSpaceOnUse">
+      <path d="M0 29H960" stroke="#192e76" stroke-opacity=".12" stroke-width="1.3"/>
+    </pattern>
+    <pattern id="hatch" width="12" height="14" patternUnits="userSpaceOnUse">
+      <path d="M-2 9L6-2M1 16L14-2M9 17L15 9" fill="none" stroke="#192e76" stroke-opacity=".45" stroke-width="1.5"/>
+    </pattern>
+    <path id="spark" d="M0-18Q2-4 13 0Q2 2 0 18Q-2 3-13 0Q-2-3 0-18Z"/>
+    <path id="page" d="M2 14Q2 2 14 2L312 0Q324 0 324 13L326 282Q326 295 313 295L14 297Q2 297 2 285Z"/>
+    <g id="ring">
+      <circle cy="14" r="9" fill="#192e76" stroke="none"/>
+      <path d="M-6 13L-7-9Q-7-16 0-16Q6-16 6-9L6 12Q6 18 0 18Q-6 18-6 13Z" fill="#fffdf3" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <rect width="960" height="640" fill="#fffdf3"/>
+  <rect width="960" height="640" fill="url(#rules)"/>
+  <path d="M52 0V640" fill="none" stroke="#df3826" stroke-opacity=".27" stroke-width="1.5"/>
+
+  <g transform="translate(76 72) rotate(-2)">
+    <path d="M-13 45L321 38L354 51L336 66L-9 73Z" fill="#fff1b8"/>
+    <text x="0" y="61" fill="#192e76" font-family="Poppins,Arial,sans-serif" font-size="65" font-weight="700" letter-spacing="-3">CodeNotify</text>
+    <path d="M2 78Q138 67 326 84M26 87Q122 78 226 85" fill="none" stroke="#df3826" stroke-linecap="round" stroke-width="4"/>
+    <path d="M329 18L338 0M345 26L363 12M352 41L370 39" fill="none" stroke="#df3826" stroke-linecap="round" stroke-width="4"/>
+  </g>
+
+  <!-- Staggered contest windows on a single ring-bound schedule. -->
+  <g stroke="#192e76" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(76 225) rotate(-8) scale(.94 1)">
+      <use href="#page" fill="#f9bfd6" stroke-width="4"/>
+      <use href="#page" fill="url(#hatch)" stroke="none" opacity=".58"/>
+      <circle cx="16" cy="24" r="5.5" fill="#fffdf3" stroke-width="2.5"/>
+    </g>
+    <g transform="translate(104 206) rotate(-2) scale(.94 1)">
+      <use href="#page" fill="#a7edcf" stroke-width="4"/>
+      <use href="#page" fill="url(#hatch)" stroke="none" opacity=".42"/>
+    </g>
+    <g transform="translate(129 198) rotate(5)">
+      <use href="#page" x="7" y="9" fill="url(#hatch)" stroke="none" opacity=".8"/>
+      <use href="#page" fill="#d6c5fd" stroke-width="4.5"/>
+      <use href="#page" fill="url(#hatch)" stroke="none" opacity=".36"/>
+      <use href="#ring" x="35"/><use href="#ring" x="120"/><use href="#ring" x="205"/><use href="#ring" x="290"/>
+      <circle cx="39" cy="45" r="16" fill="#fff1b8" stroke-width="3"/>
+      <path d="M39 35V45L46 49" fill="none" stroke-width="3"/>
+      <circle cx="39" cy="45" r="2.6" fill="#df3826" stroke="none"/>
+      <text x="66" y="54" fill="#192e76" stroke="none" font-family="Poppins,Arial,sans-serif" font-size="26" font-weight="600">Contest schedule</text>
+      <path d="M17 71L308 69L310 278L17 280Z" fill="#fffdf3" stroke-width="3"/>
+      <path d="M27 123H298M27 175H298M27 227H298" fill="none" stroke-width="1.8" stroke-dasharray="5 7" opacity=".6"/>
+      <path d="M199 79V270M232 79V270M265 79V270M298 79V270" fill="none" stroke-width="1.8" stroke-dasharray="2 6" opacity=".38"/>
+
+      <!-- Platform marks and their corresponding time blocks. -->
+      <g stroke-width="2.2">
+        <path d="M28 95H35V108H28Z" fill="#ffca63"/><path d="M38 85H45V108H38Z" fill="#79d9ff"/><path d="M48 90H55V108H48Z" fill="#fb7d73"/>
+        <path d="M46 135L32 149Q28 153 32 157L37 162Q41 166 46 162L50 158" fill="none" stroke-width="6"/>
+        <path d="M32 149L37 144Q41 140 46 144L50 148" fill="none" stroke="#ffae32" stroke-width="5"/>
+        <path d="M41 153H54" fill="none" stroke-width="3.5"/>
+        <path d="M32 205C22 203 26 189 35 193C38 185 48 186 49 193C59 190 60 203 52 205L51 214H33Z" fill="#f9bfd6"/>
+        <path d="M33 209H51M39 209L38 204M45 209L46 204" fill="none"/>
+        <path d="M32 261Q44 257 44 249L36 253L29 250L36 241L36 237L42 240Q54 238 53 261ZM30 266H55" fill="#a7edcf"/>
+        <circle cx="39" cy="245" r="1.5" fill="#192e76" stroke="none"/>
+      </g>
+      <g fill="#192e76" stroke="none" font-family="Poppins,Arial,sans-serif" font-size="21" font-weight="600">
+        <text x="65" y="104">Codeforces</text>
+        <text x="65" y="156">LeetCode</text>
+        <text x="65" y="208">CodeChef</text>
+        <text x="65" y="260">AtCoder</text>
+      </g>
+      <g stroke-width="2.8">
+        <rect x="199" y="86" width="43" height="21" rx="3" fill="#79d9ff"/>
+        <rect x="232" y="138" width="55" height="21" rx="3" fill="#ffca63"/>
+        <rect x="214" y="190" width="51" height="21" rx="3" fill="#f9bfd6"/>
+        <rect x="256" y="242" width="42" height="21" rx="3" fill="#a7edcf"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- From the schedule to the API, then out to subscribers. -->
+  <g fill="none" stroke="#df3826" stroke-linejoin="round" stroke-linecap="round" stroke-width="4.5">
+    <path d="M449 431Q466 430 479 413M460 416L479 412L477 431"/>
+    <path d="M508 305C475 283 446 228 488 207C527 187 523 230 494 226C451 220 454 154 535 132" stroke-dasharray="6 10"/>
+    <path d="M510 130L541 132L529 159"/>
+  </g>
+
+  <!-- A taped print of the alert, with the delivery channels in its border. -->
+  <g transform="translate(553 52) rotate(4)">
+    <path d="M8 12L345 13L342 247L7 244Z" fill="url(#hatch)" opacity=".8"/>
+    <path d="M0 0L333 1L331 230L0 226Z" fill="#fffdf3" stroke="#192e76" stroke-width="4.5"/>
+    <g transform="translate(14 14)" stroke="#192e76" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0H305V166H0Z" fill="#102544" stroke-width="3.5"/>
+      <g fill="#fffdf3" stroke="none">
+        <use href="#spark" transform="translate(47 36) scale(.66)" fill="#ffdc83"/>
+        <use href="#spark" transform="translate(113 23) scale(.32)"/>
+        <use href="#spark" transform="translate(269 113) scale(.72)" fill="#d6c5fd"/>
+        <use href="#spark" transform="translate(54 134) scale(.4)"/>
+        <circle cx="21" cy="109" r="2.4"/><circle cx="83" cy="54" r="2"/><circle cx="80" cy="22" r="1.8"/>
+        <circle cx="227" cy="27" r="2.3"/><circle cx="283" cy="49" r="1.8"/><circle cx="249" cy="141" r="2.2"/>
+      </g>
+      <path d="M20 81L54 90M37 69L55 78M38 102L57 101M242 54L260 37M249 66L279 54M252 79L270 78" fill="none" stroke="#79d9ff" stroke-width="3"/>
+      <g transform="translate(152 84) rotate(-8)">
+        <path d="M-78-8L-8-52Q0-58 8-52L78-8V55H-78Z" fill="#e05a6e" stroke-width="3.5"/>
+        <path d="M-57 34V-51Q-57-58-50-58L49-59Q57-59 57-52V34Z" fill="#fffdf3" stroke-width="3"/>
+        <g stroke-width="3">
+          <circle cy="-43" r="5.5" fill="#ff946d"/>
+          <circle cy="-3" r="7" fill="#ff946d"/>
+          <path d="M-24-4Q-28-6-23-11Q-18-16-18-25C-18-49 18-49 18-25Q18-16 23-11Q28-6 24-4Z" fill="#ffca63"/>
+          <path d="M-11-24Q-11-31-6-33" fill="none" stroke="#fffdf3"/>
+          <path d="M-27-32Q-30-27-29-21M-35-39Q-42-31-40-21M27-32Q30-27 29-21M35-39Q42-31 40-21" fill="none" stroke="#df3826"/>
+        </g>
+        <path d="M-78-8L0 35L78-8V57Q78 64 71 64H-71Q-78 64-78 57Z" fill="#f9bfd6" stroke-width="3.5"/>
+        <path d="M-77-6L0 36L77-6V58H-77Z" fill="url(#hatch)" stroke="none" opacity=".48"/>
+        <path d="M-76 61L-8 21Q0 16 8 21L76 61Q75 64 70 64H-70Q-75 64-76 61Z" fill="#ff946d" stroke-width="3.5"/>
+        <path d="M-10 37L-19 44L-10 51M3 34L-3 54M10 37L19 44L10 51" fill="none" stroke-width="3.5"/>
+      </g>
+    </g>
+    <text x="166" y="211" text-anchor="middle" fill="#192e76" font-family="Poppins,Arial,sans-serif" font-size="19" font-weight="600">Email · Telegram · Discord</text>
+    <path d="M107-13L222-17L226-6L220 4L225 14L217 23L105 27L110 16L103 7L109-3Z" fill="#ffcf76" stroke="#192e76" stroke-width="2.3"/>
+  </g>
+
+  <!-- Status readout for polling, deployment, and delivery. -->
+  <g transform="translate(485 327) rotate(-2)">
+    <rect x="8" y="10" width="425" height="195" rx="13" fill="url(#hatch)" opacity=".8"/>
+    <rect width="425" height="195" rx="12" fill="#07142a" stroke="#192e76" stroke-width="5"/>
+    <path d="M0 43V14Q0 0 14 0H411Q425 0 425 14V43Z" fill="#c8f2dc" stroke="#192e76" stroke-width="4"/>
+    <circle cx="24" cy="22" r="7" fill="#fb7d73" stroke="#192e76" stroke-width="2"/><circle cx="48" cy="22" r="7" fill="#ffcf62" stroke="#192e76" stroke-width="2"/><circle cx="72" cy="22" r="7" fill="#53c396" stroke="#192e76" stroke-width="2"/>
+    <text x="212" y="29" fill="#192e76" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="18" font-weight="600">NestJS API</text>
+    <g fill="none" stroke="#79d9ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+      <path d="M21 74A10 10 0 0 1 40 71M40 65V72H33M41 78A10 10 0 0 1 22 81M22 87V80H29"/>
+      <path d="M20 114L31 108L42 114V126L31 132L20 126ZM20 114L31 120L42 114M31 120V132"/>
+      <path d="M17 165H24L29 154L34 174L38 165H45"/>
+    </g>
+    <g fill="#e6f2ff" font-family="Consolas,monospace" font-size="21" font-weight="700">
+      <text x="58" y="82">cron polling <tspan fill="#ffdc83">· 4+ sources</tspan></text>
+      <text x="58" y="126">Docker <tspan fill="#f9b6d6">/ Caddy</tspan></text>
+      <text x="58" y="170">live updates <tspan fill="#79d9ff">· HTTPS</tspan></text>
+    </g>
+    <path d="M385 74L393 82L408 64M385 118L393 126L408 108M385 162L393 170L408 152" fill="none" stroke="#a7f3d0" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  </g>
+
+  <g fill="none" stroke-linecap="round">
+    <path d="M74 331L52 319M77 347L44 348M81 364L62 375M916 306L940 293M923 322L950 319" stroke="#df3826" stroke-width="4"/>
+    <path d="M69 556Q204 541 355 554M542 557Q709 568 891 550" stroke="#192e76" stroke-width="2.2"/>
+    <path d="M391 548L401 537L413 547" stroke="#047553" stroke-width="3"/>
+  </g>
+  <text x="500" y="588" fill="#192e76" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="600" letter-spacing="2">4+ PLATFORMS · AUTOMATED CRON · 99.9% UPTIME</text>
+</svg>

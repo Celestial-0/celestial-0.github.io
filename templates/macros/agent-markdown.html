@@ -1,0 +1,36 @@
+{# Read the authored Markdown, not the rendered HTML or truncated summaries. #}
+{% macro body(entry=false, markdown="") -%}
+  {%- set source = markdown -%}
+  {%- if entry -%}
+    {%- set source = load_data(path="content/" ~ entry.relative_path, format="plain")
+      | regex_replace(pattern="\A\+\+\+\r?\n(?s:.*?)\r?\n\+\+\+[ \t]*(?:\r?\n|\z)", rep="") -%}
+  {%- endif -%}
+  {%- set source = source
+    | regex_replace(pattern="\r", rep="")
+    | regex_replace(pattern="(?m)^[ \t]*<!--\s*more\s*-->[ \t]*$", rep="")
+    | trim -%}
+  {# Keep authored headings inside their entry without changing fenced examples. #}
+  {%- set newline = "
+" -%}
+  {%- set_global fence = "" -%}
+  {%- set_global fence_length = 0 -%}
+  {%- for line in source | split(pat=newline) -%}
+    {%- set marker = line | regex_replace(pattern="^ {0,3}(`{3,}|~{3,}).*$", rep="$1") -%}
+    {%- set remainder = line | regex_replace(pattern="^ {0,3}(?:`{3,}|~{3,}).*$", rep="") -%}
+    {%- if fence -%}
+      {{- line -}}
+      {%- if line | trim == marker and marker is starting_with(fence) and marker | length >= fence_length -%}
+        {%- set_global fence = "" -%}
+      {%- endif -%}
+    {%- elif line and remainder == "" -%}
+      {%- set_global fence = marker | regex_replace(pattern="^(.).*$", rep="$1") -%}
+      {%- set_global fence_length = marker | length -%}
+      {{- line -}}
+    {%- else -%}
+      {{- line
+        | regex_replace(pattern="^( {0,3})(#{1,6})([ \t]+|$)", rep="${1}##${2}${3}")
+        | regex_replace(pattern="^( {0,3})#{7,}([ \t]+|$)", rep="${1}######${2}") -}}
+    {%- endif -%}
+    {%- if not loop.last -%}{{- newline -}}{%- endif -%}
+  {%- endfor -%}
+{%- endmacro body %}

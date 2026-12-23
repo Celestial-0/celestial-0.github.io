@@ -1,0 +1,49 @@
+{# The initial query is June 2025, the date used in the project's example. #}
+<figure class="claim-timeline" id="{{ entry.extra.id }}-illustration">
+  <figcaption>
+    <div class="claim-timeline__question">
+      <span>{{ example.question }} in</span>
+      <span><time datetime="2025-06">June 2025</time>?</span>
+      <span class="claim-timeline__answer">
+        <svg width="50" height="20" viewBox="0 0 50 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 9Q18 16 46 7M36 3L47 7L39 16"/>
+        </svg>
+        <output for="{{ entry.extra.id }}-month" aria-live="off">{{ example.memories.1.city }}</output>
+      </span>
+    </div>
+    <span id="{{ entry.extra.id }}-explanation">{{ example.description }}</span>
+  </figcaption>
+  <div class="claim-timeline__memories">
+    {% for memory in example.memories %}
+      <div class="claim-timeline__memory" data-city="{{ memory.city }}"{% if loop.last %} data-valid{% endif %}>
+        <div class="claim-timeline__scene">
+          <img src="{{ get_url(path=memory.image) }}" width="500" height="240" alt="" loading="lazy">
+          <svg class="claim-timeline__stamp" viewBox="0 0 124 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M83 34C100 43 108 24 126 32M84 43C100 52 107 33 126 41M85 52C102 61 108 42 126 50"/>
+            <g transform="rotate(-12 50 50)">
+              <path fill="#fff9e6" d="M48 4C76 4 96 24 96 50C96 76 76 96 49 96C23 96 4 75 4 50C4 22 25 4 48 4Z"/>
+              <circle cx="50" cy="50" r="41" stroke-width="1.5"/>
+              <path d="M12 35H88M12 59H89" stroke-width="2"/>
+              <g fill="currentColor" stroke="none" text-anchor="middle" font-family="monospace" font-weight="bold">
+                <path d="M50 12L52 18L59 18L54 22L56 29L50 25L44 29L46 22L41 18L48 18Z"/>
+                <text x="50" y="54" font-size="21" letter-spacing="1">VALID</text>
+                <text class="claim-timeline__date" x="50" y="75" font-size="13">JUN 2025</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <q>{{ memory.quote }}</q>
+        <span>{{ memory.source }} · {{ memory.validity }}</span>
+      </div>
+    {% endfor %}
+  </div>
+  <div class="claim-timeline__control" hidden>
+    <label class="sr-only" for="{{ entry.extra.id }}-month">Month to ask about</label>
+    <input type="range" id="{{ entry.extra.id }}-month" aria-describedby="{{ entry.extra.id }}-explanation" min="0" max="23" value="17">
+    <div class="claim-timeline__ticks" aria-hidden="true">
+      <span>Jan 2024</span>
+      <span>Move · Jan 2025</span>
+      <span>Dec 2025</span>
+    </div>
+  </div>
+</figure>

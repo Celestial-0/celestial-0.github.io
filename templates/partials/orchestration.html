@@ -1,0 +1,62 @@
+{% import "macros/body-rendering.html" as body %}
+
+{% set orchestration = get_page(path="orchestration.md") %}
+<section class="orchestration section" id="orchestration" aria-labelledby="orchestration-title">
+  <svg class="orchestration__map" viewBox="0 0 144 224" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M69 35C67 62 29 55 27 86M71 35C75 62 116 54 117 86M28 112C29 147 67 136 70 170M116 112C115 147 75 138 72 170" stroke-dasharray="5 6"/>
+    <path d="M55 8L84 10L82 35L54 33ZM12 86L42 84L43 112L13 114ZM102 85L131 88L128 115L101 112ZM56 171L86 168L88 198L58 201Z"/>
+    <path d="M66 184L71 190L80 179M19 76L27 85L35 76M109 76L117 85L125 76"/>
+  </svg>
+  <div class="container">
+    <h2 class="section__title" id="orchestration-title">{{ orchestration.extra.heading }}{% if orchestration.extra.heading_emphasis %} <em>{{ orchestration.extra.heading_emphasis }}</em>{% endif %}</h2>
+    <p class="side-note orchestration__note" aria-hidden="true">
+      {%- for line in orchestration.extra.sidenote -%}
+        {{ line }}{% if not loop.last %}<br>{% endif %}
+      {%- endfor -%}
+    </p>
+    <div class="orchestration__lead prose">
+      {{ body::render(entry=orchestration, prefix="orchestration-body") }}
+    </div>
+    <ol class="orchestration__flow" role="list" aria-label="{{ orchestration.extra.rules_label }}">
+      {% for rule in orchestration.extra.rules %}
+        <li class="orchestration__step" id="agent-rule-{{ rule.id }}">
+          <span class="orchestration__number" aria-hidden="true">0{{ loop.index }}</span>
+          <h3>{{ rule.title }}</h3>
+          <div class="orchestration__step-copy">
+            {{ body::render_markdown(markdown=rule.body, prefix="agent-rule-" ~ rule.id ~ "-body") }}
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+    <div class="orchestration__foot">
+      <div class="orchestration__tool-group" aria-labelledby="agent-tools-title">
+        <p class="orchestration__label" id="agent-tools-title">{{ orchestration.extra.tools_label }}</p>
+        <ul class="orchestration__tools" role="list">
+          {% for tool in orchestration.extra.tools %}
+            <li id="agent-tool-{{ tool.id }}" data-entry>
+              <a class="orchestration__tool" href="{{ tool.url }}">
+                <img src="{{ get_url(path=tool.icon) }}" alt="" aria-hidden="true" width="{{ tool.width }}" height="{{ tool.height }}" loading="lazy" decoding="async">
+                <div class="orchestration__tool-copy">
+                  <div class="orchestration__tool-heading">
+                    <h3 class="orchestration__tool-name">{{ tool.title }}</h3>
+                    <span class="orchestration__link-arrow" aria-hidden="true">↗</span>
+                  </div>
+                  <p class="orchestration__tool-description">{{ tool.description }}</p>
+                </div>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="orchestration__skills" id="cstacked" data-entry aria-labelledby="cstacked-title">
+        <div class="orchestration__skills-heading">
+          <h3 id="cstacked-title">{{ orchestration.extra.cstacked_title }}</h3>
+          <p class="orchestration__status">{{ orchestration.extra.status }}</p>
+        </div>
+        <div class="orchestration__skills-copy prose">
+          {{ body::render_markdown(markdown=orchestration.extra.cstacked_body, prefix="cstacked-body") }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="240" viewBox="0 0 500 240" role="img" aria-labelledby="title desc">
+  <title id="title">Delhi, on the avenue by India Gate</title>
+  <desc id="desc">A driver in a yellow and green auto-rickshaw passes India Gate on a tree-lined road beneath a coral sun.</desc>
+  <defs>
+    <pattern id="rules" width="500" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 19.5H500" stroke="#192e76" stroke-opacity=".1"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="7" patternUnits="userSpaceOnUse">
+      <path d="M-1 4L3-1M0 8L7-1M4 9L8 4" stroke="#192e76" stroke-width=".9" stroke-opacity=".48"/>
+    </pattern>
+    <path id="cloud" d="M-56 0L-27-2Q-23-9-15-7C-10-19 9-18 14-9Q23-11 30-3L58 0Z"/>
+    <path id="gull" d="M-13-5Q-6-7 0-1Q6-10 15-8Q7-6 1 2Q0 3-2 1Q-6-4-13-5Z"/>
+    <g id="tree" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-14 0Q-5-2-5-15L-6-52L-17-72L-36-84L-32-86L-13-76L-19-96L-3-67L3-97L5-73L28-93L23-83L9-67L5-53L29-69L30-64L5-45L7-10Q8-3 15 0Z" fill="#192e76"/>
+      <path d="M-2-7L-1-46M1-56L8-68M-7-61L-16-72" fill="none" stroke="#a7edcf" stroke-width="2"/>
+      <path id="canopy" d="M-54-76Q-67-85-57-101Q-61-116-45-119Q-42-132-26-129Q-18-144-1-136Q14-143 24-130Q46-131 46-115Q64-110 57-93Q66-75 45-73Q37-63 21-71Q10-58-3-69Q-20-60-29-73Q-45-66-54-76Z" fill="#a7edcf" stroke="#192e76" stroke-width="2.5"/>
+      <path d="M-58-99Q-45-86-39-96Q-27-86-13-95Q-7-84 5-91Q24-82 31-98Q49-95 57-104L57-93Q66-75 45-73Q37-63 21-71Q10-58-3-69Q-20-60-29-73Q-45-66-54-76Q-64-83-58-99Z" fill="#48ae91"/>
+      <path d="M-53-90Q-38-79-27-89Q-13-76 1-85Q19-73 28-88Q46-78 58-91Q65-75 45-73Q37-63 21-71Q10-58-3-69Q-20-60-29-73Q-44-66-53-76Z" fill="url(#hatch)"/>
+      <path d="M-44-107Q-41-119-27-119Q-18-133-4-128M11-129L17-126M32-120Q42-116 40-108" stroke="#fffdf3" stroke-width="4.5" fill="none"/>
+      <path d="M-49-85Q-41-77-31-85M-29-104Q-23-112-16-108M4-108Q9-117 19-111M25-81L34-85M-12-81L-7-86M-5-79L0-84M38-97L42-101" fill="none" stroke="#192e76" stroke-width="2"/>
+      <use href="#canopy" fill-opacity="0"/>
+    </g>
+    <g id="lamp" fill="none" stroke="#192e76" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0V-114M0-99C0-116 22-116 24-102M1-86L16-110M-5 0H5M-3-26H3"/>
+      <circle cy="-114" r="2.4" fill="#192e76"/>
+      <path d="M-3 0V-21L-1-25H1L3-21V0ZM13-101Q24-112 35-101Z" fill="#192e76"/>
+      <path d="M16-100L20-91H28L32-100Z" fill="#fff1b8" stroke-width="2"/>
+      <path d="M24-100V-88M18-91H30" stroke-width="1.8"/>
+    </g>
+    <!-- Carved pilasters flanking the rounded opening. -->
+    <g id="pier" stroke-width="1.35">
+      <path d="M23 84L24 64L29 57H39L41 84Z" fill="#ffca86"/>
+      <path d="M28 80L29 64M35 64L36 80M38 95L38 105M26 95L26 105"/>
+      <circle cx="30" cy="61" r="2.7" fill="#fffdf3"/>
+      <path d="M19 84H45V90H19ZM19 106H47V111H49V116H17Z" fill="#ffe4cc" stroke-width="1.9"/>
+      <path d="M22 91H44M20 110H47M22 87H44M29 95H35M29 98H35M29 101H35"/>
+      <path d="M21 105L42 93L44 105Z" fill="url(#hatch)" stroke="none"/>
+    </g>
+    <g id="walk" stroke="#192e76" stroke-linejoin="round">
+      <path d="M-2 147L198 134V140L-2 176Z" fill="#ffdc83" stroke-width="1.6"/>
+      <path d="M-2 158L198 136V140L-2 186Z" fill="#fffdf3" stroke-width="2"/>
+      <path d="M-2 158L34 154V178L-2 186ZM65 151L91 148V165L65 171ZM114 145L132 143V155L114 159ZM148 141L162 140V148L148 152ZM173 139L182 138V144L173 146ZM189 137L195 136V141L189 142Z" fill="#192e76"/>
+      <path d="M0 186L194 141L0 193Z" fill="url(#hatch)" stroke="none"/>
+      <path d="M-9 242L87 199L106 199L21 242ZM118 185L161 164H171L131 185ZM177 157L197 147H202L184 157Z" fill="#fffdf3" stroke-width="1.3"/>
+      <path d="M11 194L62 181M19 197L41 191M107 171L134 163M53 237L92 219M94 227L111 220" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="wheel" stroke="#07142a" stroke-linejoin="round" stroke-width="1.6">
+      <path d="M3-17H-3C-19-17-20 17-3 17H3Z" fill="#07142a"/>
+      <ellipse cx="3" rx="11.5" ry="17" fill="#192e76"/>
+      <ellipse cx="4" rx="8.3" ry="12.2" fill="#fffdf3"/>
+      <ellipse cx="5" rx="5.2" ry="8" fill="#9fb6f3"/>
+      <ellipse cx="5.5" rx="2.4" ry="3.5" fill="#fffdf3"/>
+      <path d="M-12-5L-10-4M-13 0L-11 1M-12 5L-10 6" stroke="#9fb6f3" stroke-width="1.2"/>
+    </g>
+    <g id="headlamp" stroke="#07142a" stroke-width="1.6">
+      <circle r="7.4" fill="#9fb6f3"/>
+      <circle r="5.4" fill="#fff1b8"/>
+      <path d="M-3 1L1-3" stroke="#fffdf3" stroke-width="2.6"/>
+    </g>
+  </defs>
+
+  <!-- Open sky at the right leaves room for the timeline's date stamp. -->
+  <rect width="500" height="240" fill="#fffdf3"/>
+  <rect width="500" height="240" fill="url(#rules)"/>
+  <circle cx="278" cy="52" r="33" fill="#fb7d73"/>
+  <path d="M245 52Q265 60 293 49L311 44A33 33 0 0 1 245 52Z" fill="#df3826"/>
+  <g fill="none" stroke-linecap="round">
+    <circle cx="278" cy="52" r="35" stroke="#df3826" stroke-width="1.1"/>
+    <path d="M253 40Q262 23 281 24M230 47H266M248 66H275M280 66H288M293 56H323" stroke="#fffdf3" stroke-width="2.3"/>
+  </g>
+  <g fill="#d6e8fc" stroke="#6980b9" stroke-width="1.1" stroke-linejoin="round">
+    <use href="#cloud" transform="translate(212 48) scale(.83)"/>
+    <use href="#cloud" transform="translate(353 66) scale(1.12)"/>
+    <use href="#cloud" transform="translate(103 60) scale(.68)"/>
+  </g>
+  <g fill="#192e76">
+    <use href="#gull" transform="translate(206 23) rotate(-10) scale(.91)"/>
+    <use href="#gull" transform="translate(186 14) scale(.47)"/>
+    <use href="#gull" transform="translate(230 30) rotate(18) scale(.63)"/>
+    <use href="#gull" transform="translate(339 33) rotate(-9) scale(.7)"/>
+    <use href="#gull" transform="translate(359 22) scale(.45)"/>
+  </g>
+  <path d="M0 92H35V107H56V97H83V119H175V105H203V93H219V108H232V116H251V95H271V112H303V88H323V105H345V96H381V112H400V86H417V113H434V99H457V78H481V99H500V151H0Z" fill="#d4e5ff"/>
+  <path d="M0 116Q18 105 34 117Q64 108 77 123Q99 111 116 119Q130 109 143 121Q163 109 180 121Q197 107 219 118Q255 106 288 117Q307 100 337 114Q362 95 384 112Q414 94 440 112Q471 90 500 102V157H0Z" fill="#7499c4"/>
+  <path d="M0 126Q43 108 62 125Q90 112 107 126L209 126Q301 130 346 119Q371 106 386 125Q421 103 436 120Q477 105 500 115V164H0Z" fill="#48ae91"/>
+
+  <!-- Sandstone cornices, stepped crown, and the recessed arch of India Gate. -->
+  <g transform="translate(143 17)" fill="none" stroke="#192e76" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-25 22V13H-16L-13 8H-6L-8 4H8L6 8H14L17 13H25V22Z" fill="#ffe4cc"/>
+    <path d="M-8 4L-10 1H10L8 4ZM-41 22H41V36H-41Z" fill="#fff1b8"/>
+    <path d="M25 13L34 17V22H25ZM41 22L53 28V39L41 36ZM41 43L54 45L58 116H46Z" fill="#f59b75"/>
+    <path d="M42 45H54L58 116H46ZM41 22L53 28V38L41 36Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M-24 16H24M-16 13H17M-32 25V33M-27 25V33M32 25V33M27 25V33" stroke-width="1.3"/>
+    <path d="M-11 19H11" stroke="#df3826" stroke-width="1.5"/>
+    <text y="32.2" x="0" text-anchor="middle" fill="#192e76" stroke="none" font-family="Georgia,serif" font-weight="bold" font-size="9" letter-spacing="1.5">INDIA</text>
+    <path d="M-42 42H42L46 115H22L21 84C21 52-21 52-21 84L-22 115H-46Z" fill="#ffdaac" stroke-width="2.4"/>
+    <path d="M-21 114V84C-21 52 21 52 21 84C17 60-11 65-11 88V114Z" fill="#192e76"/>
+    <path d="M-25 85V81C-25 46 25 46 25 81V85" stroke-width="1.4"/>
+    <path d="M-48 35H45L56 39L54 44H43L41 48H-42L-44 44H-47Z" fill="#fff1b8"/>
+    <path d="M-47 41H45L43 45H-44ZM43 45L54 44L53 51L42 48Z" fill="#192e76" stroke="none"/>
+    <path d="M-46 38H44M-41 49H42M-41 52H42" stroke-width="1.3"/>
+    <use href="#pier"/><use href="#pier" transform="scale(-1 1)"/>
+    <path d="M-49 116H58M-52 119H61"/>
+  </g>
+
+  <use href="#tree" transform="translate(220 139) scale(.28)"/>
+  <use href="#tree" transform="translate(333 141) scale(.31)"/>
+  <use href="#tree" transform="translate(368 144) scale(.44)"/>
+  <use href="#tree" transform="translate(71 145) scale(.36)"/>
+  <use href="#tree" transform="translate(34 153) scale(.75)"/>
+  <use href="#tree" transform="translate(-28 164) scale(1.17)"/>
+  <use href="#tree" transform="translate(418 150) scale(-.57 .57)"/>
+  <use href="#tree" transform="translate(501 159) scale(-.91 .91)"/>
+  <path d="M0 134Q13 124 34 137Q54 124 71 136Q85 128 108 138H190L341 131Q354 120 371 132Q398 117 419 132Q444 124 462 132Q479 115 500 130V162H0Z" fill="#267775" stroke="#192e76" stroke-width="1.6"/>
+  <use href="#lamp" transform="translate(351 143) scale(-.42 .42)"/>
+  <use href="#lamp" transform="translate(392 149) scale(-.67 .67)"/>
+  <use href="#lamp" transform="translate(451 161) scale(-1.12 1.12)"/>
+  <use href="#lamp" transform="translate(76 147) scale(.49)"/>
+  <use href="#lamp" transform="translate(50 157) scale(1.1)"/>
+
+  <path d="M0 152L202 134H309L500 152V240H0Z" fill="#e7ebf8"/>
+  <use href="#walk"/><use href="#walk" transform="translate(500 0) scale(-1 1)"/>
+  <path d="M143 230H199M103 236L136 235M349 230H383M399 202L426 206" fill="none" stroke="#192e76" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- The front tyre sits ahead of the body, on the centreline of the nose. -->
+  <g transform="translate(207 93)" stroke="#192e76" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-28 124L30 118L158 105L201 111L181 115L213 116L122 127L137 129L37 134L-16 131L8 128Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M-3 123L136 106L187 111L157 117L71 127L83 129L24 132L38 127Z" fill="#192e76" stroke="none"/>
+    <path d="M-30 130L-14 129M158 124L189 120M189 77H211M190 84H198" stroke-width="1.7"/>
+    <path d="M-9 119H-25M187 71H197M204 84H217" stroke="#df3826" stroke-width="2"/>
+    <path d="M44 92L168 78L175 94L82 115L40 107Z" fill="#07142a"/>
+    <use href="#wheel" transform="translate(155 100) scale(.93)"/>
+
+    <!-- Open cabin, rear bench and footwell. -->
+    <path d="M61 12L144 13Q161 15 164 31L170 75L123 101L78 108Z" fill="#102544"/>
+    <path d="M75 20L143 22L150 56L80 61Z" fill="#9fb6f3"/>
+    <path d="M86 25H142L147 44L87 48Z" fill="#d6e8fc" stroke="none"/>
+    <path d="M113 46L146 45" stroke-width="2"/>
+    <path d="M136 67L134 50Q134 46 138 46L150 45L154 70L125 79L112 70Q111 65 116 65Z" fill="#fb7d73" stroke-width="2"/>
+    <path d="M120 69L139 70L138 54" stroke="#ffe4cc" stroke-width="1.6"/>
+    <path d="M82 99L113 95L122 100L81 108Z" fill="#9fb6f3"/>
+    <path d="M114 55Q121 54 121 61L121 84L98 86L97 78L113 76Z" fill="#fb7d73" stroke-width="2"/>
+
+    <!-- Seated driver, with one hand on the near grip. -->
+    <g transform="translate(4 0)" stroke-width="1.7">
+      <path d="M96 74L85 76Q80 77 82 84L87 97L96 96L95 86L111 82L110 74Z" fill="#637fb9"/>
+      <path d="M88 94L84 98L84 101L97 99L96 94Z" fill="#07142a"/>
+      <path d="M97 43L97 55L108 54L104 40Z" fill="#e68d63"/>
+      <path d="M91 30Q88 33 89 38L86 42L89 43Q89 49 94 49L99 48L106 41L106 30Z" fill="#ffbc88"/>
+      <path d="M89 34Q85 30 91 28Q95 23 101 26C111 25 113 37 105 43L102 40Q104 35 100 37L98 39L96 33Z" fill="#07142a"/>
+      <path d="M91 38H92M89 45Q92 46 95 44" stroke="#07142a"/>
+      <path d="M97 51L105 48Q112 50 112 63L111 77L93 79L91 66Z" fill="#fffdf3"/>
+      <path d="M96 75L107 63L108 56L111 73L110 76L96 78Z" fill="#d6c5fd" stroke="none"/>
+      <path d="M95 51L103 55L107 50L105 47Z" fill="#d6e8fc"/>
+      <path d="M77 59L87 60L83 74" stroke="#07142a" stroke-width="3.5"/>
+      <path d="M95 59L91 65L87 61Q87 56 83 57Q80 57 80 62L83 64L91 72Q95 74 101 64Z" fill="#ffbc88"/>
+      <path d="M104 61Q107 56 101 55Q97 54 94 58L90 63L100 69Z" fill="#fffdf3"/>
+      <path d="M92 61L101 66" stroke-width="1.3"/>
+    </g>
+
+    <!-- The canvas wraps around the rear quarter, leaving both seats open. -->
+    <path d="M28 16Q32 6 47 4C68 0 105 2 138 7Q163 10 169 28Q174 44 176 63L151 66L145 34Q143 23 132 22L77 19Z" fill="#ffca63" stroke-width="2.8"/>
+    <path d="M80 8Q119 9 149 15Q164 18 168 34L174 61L166 62L159 35Q157 24 143 22L83 16Z" fill="#ff946d" stroke="none"/>
+    <path d="M141 14Q165 16 169 35L174 61L167 62L161 30Q158 21 141 14Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M151 30Q159 32 161 39L164 53L155 58Z" fill="#102544" stroke-width="1.8"/>
+    <path d="M90 7Q127 8 149 14M153 16L158 19" stroke="#fffdf3" stroke-width="2"/>
+    <path d="M82 14L135 17Q141 17 143 23L83 21ZM114 16L115 21M119 16L120 21" fill="#ffdc83" stroke-width="1.6"/>
+    <path d="M121 22L123 65" stroke-width="3.2"/>
+    <path d="M121 24L123 61" stroke="#fffdf3" stroke-width="1.1"/>
+
+    <!-- Side panels, low step and rear wheel arch. -->
+    <path d="M81 103L110 99L113 70Q113 66 117 66L134 65L141 70L148 62L175 59Q180 62 180 72L181 91Q180 95 172 96C168 68 137 75 137 103L81 113Z" fill="#047553" stroke-width="2.7"/>
+    <path d="M115 70L134 68L140 74L147 66L177 63L178 72L153 75L134 91L115 96Z" fill="#159975" stroke="none"/>
+    <path d="M113 98L135 95L138 102L115 106ZM164 76L179 72L179 92L172 94Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M114 73L115 98L134 95L136 73M119 73L129 72M119 77L129 76M149 68L163 66" stroke-width="1.7"/>
+    <path d="M145 73L160 71M84 107L108 104" stroke="#a7edcf" stroke-width="2.3"/>
+    <path d="M174 72L180 71V83L175 84Z" fill="#df3826" stroke-width="1.6"/>
+    <path d="M134 103C134 73 170 65 174 96L168 98C163 74 140 85 140 102Z" fill="#53c396" stroke-width="2"/>
+    <path d="M138 93Q142 80 155 80" stroke="#fffdf3" stroke-width="1.7"/>
+
+    <!-- Single curved windscreen, wiper and mirrors on the pillars. -->
+    <path d="M12 57L23 20Q27 6 41 5L67 3Q83 2 85 18L82 63L12 61Z" fill="#ffca63" stroke-width="2.7"/>
+    <path d="M16 46L26 19Q29 10 40 10L68 8Q80 8 80 20L79 47Q79 53 71 53L20 51Q14 51 16 46Z" fill="#07142a"/>
+    <path d="M20 45L29 20Q31 14 40 14L68 12Q76 12 76 20L75 46Q75 49 70 49L23 48Q19 48 20 45Z" fill="#9edffc" stroke-width="1.6"/>
+    <path d="M23 43L31 21Q32 16 40 16L68 14Q74 14 74 21L73 31Q51 24 23 43Z" fill="#74bdeb" stroke="none"/>
+    <path d="M21 44L48 14L56 14L27 47H23Q20 47 21 44ZM33 47L62 14H65L37 47Z" fill="#fffdf3" stroke="none"/>
+    <path d="M42 52L60 38M56 45L68 24" stroke="#07142a" stroke-width="2"/>
+    <circle cx="42" cy="52" r="1.9" fill="#07142a" stroke="none"/>
+    <path d="M21 37L11 33L10 29M81 38L83 26" stroke="#07142a"/>
+    <path d="M4 24Q4 21 8 21H11Q14 21 14 25L13 33Q13 35 10 35H7Q4 35 4 32ZM77 18Q77 15 80 15H84Q87 15 87 19V28Q87 31 84 31H80Q77 31 77 27Z" fill="#07142a" stroke-width="1.6"/>
+    <path d="M7 29V24H10M80 25V18H83" stroke="#79d9ff" stroke-width="1.7"/>
+    <path d="M31 12Q34 8 43 8L65 6M27 55L57 56" stroke="#fffdf3" stroke-width="1.8"/>
+    <path d="M13 53H22L21 58H12ZM62 56H76V60H62Z" fill="#fb7d73" stroke-width="1.5"/>
+
+    <!-- Curved apron and the inset headlamp panel. -->
+    <path d="M11 60Q43 63 82 63L86 99Q87 112 76 112L27 107Q14 105 12 92L9 70Q8 62 11 60Z" fill="#047553" stroke-width="2.8"/>
+    <path d="M14 81Q25 82 28 95L26 104Q17 102 16 93ZM52 100Q51 84 75 82L79 102Q80 109 72 109L54 107Z" fill="#159975" stroke="none"/>
+    <path d="M60 105L81 92L82 103Q82 111 73 110L59 108Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M11 66Q12 62 18 63L33 66L48 67L69 65Q78 64 78 70V79Q78 82 73 82L61 84Q51 86 50 98L28 96Q28 85 18 82Q10 81 10 76Z" fill="#102544" stroke="#07142a" stroke-width="2"/>
+    <path d="M29 59L53 60L52 68L29 67Z" fill="#ffdc83" stroke-width="1.6"/>
+    <path d="M33 61V65H35Q38 63 35 61ZM39 61V65H42M45 63H49" stroke-width="1.2"/>
+    <use href="#headlamp" transform="translate(19 73) scale(.87 .97)"/>
+    <use href="#headlamp" x="62" y="75"/>
+    <path d="M35 76L46 76.5M36 80L45 80.5M37 84L44 84.5" stroke="#9fb6f3" stroke-width="1.7"/>
+    <path d="M56 95Q58 88 69 87M78 85L80 100" stroke="#a7edcf" stroke-width="2"/>
+
+    <use href="#wheel" transform="translate(35 114) scale(1.05)"/>
+    <path d="M13 110C14 98 20 90 32 90C48 89 55 99 56 114Q47 104 36 107Z" fill="#159975"/>
+    <path d="M15 108Q19 92 32 92Q41 92 45 97Q34 97 31 106Z" fill="#53c396" stroke="none"/>
+    <path d="M20 103Q24 94 34 94" stroke="#fffdf3" stroke-width="2"/>
+  </g>
+</svg>

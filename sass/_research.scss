@@ -1,0 +1,125 @@
+.research {
+  --section-accent: var(--accent-yellow);
+  background-color: var(--yellow);
+  background-image: linear-gradient(color-mix(in srgb, var(--accent-yellow) 9%, transparent) 1px, transparent 1px);
+  background-size: 100% 2rem;
+}
+.research__overview .hand-link { justify-self: start; margin-top: .75rem; }
+@media screen {
+  .research__overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34%;
+    column-gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .research__overview .section__intro { margin-bottom: 0; text-wrap: balance; }
+  .research__overview::after {
+    content: "";
+    grid-area: 1 / 2 / 4;
+    align-self: center;
+    aspect-ratio: 9 / 5;
+    background: url("images/illustrations/memory.svg") center / contain no-repeat;
+  }
+  .published-collection .research__overview::after { align-self: end; }
+}
+@media screen and (width > 40rem) {
+  .research__overview .section__title { font-size: min(7.25vw, 4rem); }
+}
+@media screen and (max-width: 40rem) {
+  .research__overview { display: block; margin-bottom: 2rem; }
+  .research__overview::after { display: block; width: min(75%, 15rem); margin: 1.5rem auto 0; }
+}
+.research-entry { margin-top: 2rem; padding: 2rem; border: 2px solid var(--ink); background: var(--paper); box-shadow: 6px 6px 0 var(--ink); }
+.research-entry > h3 { font-size: clamp(1.25rem, 2.4vw, 1.75rem); text-wrap: balance; }
+.research-entry__subtitle { display: block; margin-top: .375rem; padding-inline-start: 1.25em; text-indent: -1.25em; font-size: clamp(1rem, 1.75vw, 1.2rem); font-weight: 500; line-height: 1.5; }
+.research-entry p { max-width: 68ch; }
+.research-entry > ul { font-size: .9375rem; }
+.research .prose li a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; }
+.research .prose li a:not(:last-child) { margin-inline-end: .75rem; }
+.research-entry .hand-link { margin-top: 1rem; }
+
+.claim-timeline { margin-top: 2rem; max-width: 56rem; break-inside: avoid; color: var(--ink); scroll-margin-bottom: 1rem; }
+.claim-timeline figcaption { font-size: .9375rem; line-height: 1.55; margin-bottom: 1.25rem; }
+.claim-timeline__question { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .28em; font: 500 clamp(1.1rem, 2.4vw, 1.375rem)/1.4 var(--font-hand); margin-bottom: .5rem; }
+.claim-timeline time { white-space: nowrap; }
+.claim-timeline__answer { display: inline-flex; gap: .75rem; margin-inline-start: .375rem; align-items: center; color: var(--accent-green); }
+.claim-timeline output { position: relative; }
+.claim-timeline output::after { content: ''; position: absolute; inset: auto -.15em -.08em; height: .23em; border-top: 2px solid; border-radius: 50%; transform: rotate(-3deg); }
+.claim-timeline__memories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; text-align: center; }
+.claim-timeline__memory { font-size: .8125rem; line-height: 1.5; }
+.claim-timeline__scene { position: relative; outline: 1px solid var(--ink); overflow: hidden; }
+.claim-timeline__scene img { width: 100%; height: auto; }
+.claim-timeline__stamp { position: absolute; top: 3%; right: 0; width: clamp(4.5rem, 26%, 32%); color: var(--accent-green); opacity: 0; transform: scale(1.18); transform-origin: 40% 50%; }
+.claim-timeline__memory[data-valid] .claim-timeline__stamp { opacity: 1; transform: none; }
+.claim-timeline__memory q { display: block; margin: .5rem 0 .125rem; font: 500 clamp(1rem, 2vw, 1.125rem)/1.4 var(--font-hand); }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .claim-timeline__stamp { transition: opacity 90ms ease-out; }
+  .claim-timeline__memory[data-valid] .claim-timeline__stamp { transition: opacity 110ms ease-out, transform 180ms var(--ease-out); }
+}
+
+.claim-timeline__control { --grip: 1.5rem; margin-top: .75rem; }
+.claim-timeline__control input {
+  display: block;
+  width: 100%;
+  height: 3rem;
+  margin: 0;
+  cursor: pointer;
+  outline-offset: 0;
+  accent-color: var(--accent-yellow);
+  @media (forced-colors: none) {
+    appearance: none;
+    // The move is at the thirteenth tick, twelve steps from the start.
+    background: linear-gradient(var(--accent-yellow) 0 0) calc(100% * 12 / 23) center / 3px .875rem no-repeat,
+      linear-gradient(var(--ink), var(--ink)) center / 100% 2px no-repeat,
+      repeating-linear-gradient(to right, var(--ink) 0 1px, transparent 1px calc((100% - 1px) / 23)) center / calc(100% - var(--grip) + 1px) .5rem no-repeat;
+    @mixin timeline-thumb {
+      appearance: none;
+      box-sizing: border-box;
+      width: var(--grip);
+      height: var(--grip);
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--thumb, var(--sand));
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    &::-webkit-slider-thumb { @include timeline-thumb; }
+    &::-moz-range-thumb { @include timeline-thumb; }
+    &:is(:hover, :focus-visible) { --thumb: var(--orange); }
+    &:active { --thumb: var(--ink); cursor: grabbing; }
+  }
+}
+.claim-timeline__ticks { display: flex; justify-content: space-between; gap: .25rem; font-size: .8125rem; line-height: 1.4; }
+.claim-timeline__ticks span:nth-child(2) { color: var(--accent-yellow); font-weight: 600; }
+@media (max-width: 40rem) {
+  .research-entry { padding: 1.25rem; box-shadow: 4px 4px 0 var(--ink); }
+  .claim-timeline figcaption { font-size: .875rem; margin-bottom: 1rem; }
+  .claim-timeline__ticks { font-size: .75rem; }
+}
+@media (max-width: 36rem) {
+  // Keep even September on the same line as its answer while scrubbing.
+  .claim-timeline__question > span:first-child { flex-basis: 100%; }
+  .claim-timeline__answer { margin-inline-start: 0; gap: .375rem; }
+  .claim-timeline__answer svg { width: 1.875rem; }
+}
+@media (max-width: 30rem) {
+  .home-page .research-entry { padding-inline: 1rem; }
+}
+@media (max-width: 22rem) {
+  .claim-timeline__question { font-size: 1rem; }
+  .claim-timeline__answer svg { width: 1.25rem; }
+}
+@media (max-width: 32rem) and (orientation: portrait) {
+  .claim-timeline__memories { grid-template-columns: minmax(0, 1fr); max-width: 42svh; margin-inline: auto; }
+  @media (max-height: 40rem) {
+    .claim-timeline { scroll-margin-bottom: .25rem; }
+    .claim-timeline figcaption { margin-bottom: .625rem; line-height: 1.4; }
+    .claim-timeline__question { margin-bottom: .25rem; }
+    .claim-timeline__memories { row-gap: .5rem; max-width: 35svh; }
+    .claim-timeline__memory q { margin: .25rem 0 0; }
+    .claim-timeline__control { margin-top: .25rem; }
+  }
+}
+@media print {
+  .research { background: var(--paper); }
+  .claim-timeline__control { display: none; }
+}
